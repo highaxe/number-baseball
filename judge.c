@@ -103,5 +103,56 @@ bool judge(int answer, int guess, int* strike, int* ball, bool print_judge) {   
     return (s_cnt == number_digit);
 }
 
+// 문자열에 판정을 저장함
+void judge_string(char* dest, int answer, int guess) {
 
 
+    int answer_arr[4] = {0};
+    int guess_arr[4] = {0};
+
+    // answer, guess 배열로 분리
+    for (int i = number_digit - 1; i >= 0; i--) {
+        answer_arr[i] = answer % 10;
+        answer /= 10;
+        guess_arr[i] = guess % 10;
+        guess /= 10;
+    }
+
+    for (int i = 0; i < number_digit; i++) {
+        printf("%d", answer_arr[i]);
+        printf("%d", guess_arr[i]);
+    }
+
+    int s_count = 0;
+    int b_count = 0;
+
+    for (int i = 0; i < number_digit; i++) {
+       for (int j = 0; j < number_digit; j++) {
+            if (guess_arr[i] == answer_arr[j]) {
+                if (i == j) {
+                    s_count++;
+                } else {
+                    b_count++;
+                }
+            }
+       }         
+    }
+    if (s_count == 0 && b_count == 0) {
+        sprintf(dest, RED "OUT" RESET);
+    }
+    else {
+        if (hide_strike && hide_ball) {
+            sprintf(dest, STRIKE_COL "?S " RESET BALL_COL "?B " RESET);
+        }
+        else if (!hide_strike && hide_ball) {
+            sprintf(dest, STRIKE_COL "%dS " RESET BALL_COL "?B " RESET, s_count);
+        }
+        else if (hide_strike && !hide_ball) {
+            sprintf(dest, STRIKE_COL "?S " RESET BALL_COL "%dB " RESET, b_count);
+        }
+        else {
+            sprintf(dest, STRIKE_COL "%dS " RESET BALL_COL "%dB " RESET, s_count, b_count);
+        }
+    }
+
+}
