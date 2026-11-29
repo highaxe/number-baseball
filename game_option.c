@@ -6,8 +6,8 @@ bool hide_ball = false;
 bool hide_strike = false;
 
 // 글자 색깔
-#ifndef GRAY
-    #define GRAY "\033[90m"
+#ifndef OPTION_TITLE_COL
+    #define OPTION_TITLE_COL "\033[90m"
 #endif
 #ifndef ON_COL
     #define ON_COL "\x1b[38;2;100;250;50m"
@@ -47,7 +47,7 @@ void game_option(void) {
         // 화면 출력
         printf(
             "----------------------------------------\n"
-            "             [" GRAY "게임 옵션" RESET "]\n"
+            "             [" OPTION_TITLE_COL "게임 옵션" RESET "]\n"
             "\n"
         );
         printf("   숫자 자릿수: %d\n", number_digit);

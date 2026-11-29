@@ -3,6 +3,9 @@
 
 
 // 글자 색깔
+#ifndef RED
+    #define RED "\x1b[38;2;250;70;70m"
+#endif
 #ifndef BALL_COL
     #define BALL_COL "\x1b[38;2;100;250;50m"
 #endif
