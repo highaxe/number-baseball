@@ -109,7 +109,6 @@ void single_play_mode(void) {
 
         // 문자열에 저장
         sprintf(arr[turn - 1], "[%d턴] %d ", turn, guess);
-        printf("hi");
         judge_string(arr[turn - 1] + strlen(arr[turn - 1]), answer, guess);
 
         // 턴 수 증가
