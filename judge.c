@@ -1,17 +1,16 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-#ifndef YELLOW
-    #define YELLOW "\x1b[38;2;250;250;70m"
-#endif
-#ifndef BLUE
-    #define BLUE "\x1b[38;2;14;100;237m"
-#endif
+
+// 글자 색깔
 #ifndef RED
     #define RED "\x1b[38;2;250;70;70m"
 #endif
-#ifndef GRAY
-    #define GRAY "\033[90m"
+#ifndef BALL_COL
+    #define BALL_COL "\x1b[38;2;100;250;50m"
+#endif
+#ifndef STRIKE_COL
+    #define STRIKE_COL "\x1b[38;2;250;250;50m"
 #endif
 #ifndef RESET
     #define RESET "\033[0m"
@@ -81,30 +80,25 @@ bool judge(int answer, int guess, int* strike, int* ball, bool print_judge) {   
     
     if (print_judge) {                      // 판단을 출력해야하는 상황인지 조건문
         if (s_cnt == 0 && b_cnt == 0) {     // 스트라이크와 볼의 수가 모두 0이면 아웃 출력
-            printf("OUT\n");
+            printf(RED "OUT\n" RESET);
         } else {
             
             if(hide_strike){
-                printf("?S ");      // hide_strike가 true이면 ?S로 출력
+                printf(STRIKE_COL "?S " RESET);      // hide_strike가 true이면 ?S로 출력
             }else{
-                printf("%dS ",s_cnt);
+                printf(STRIKE_COL "%dS " RESET, s_cnt);
             }
             
             if(hide_ball){
-                printf("?B ");              // hide_ball이 true이면 ?B로 출력
+                printf(BALL_COL "?B " RESET);              // hide_ball이 true이면 ?B로 출력
             } else{
-                printf("%dB ",b_cnt);
+                printf(BALL_COL "%dB " RESET, b_cnt);
             }
+            putchar('\n');
         }
 
 
     }
-
-
-
-
-
-
 
     return (s_cnt == number_digit);
 }

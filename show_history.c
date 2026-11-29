@@ -63,6 +63,7 @@ int show_history() {
         }
         // Print from latest
         printf("최근 %d개 게임\n", line_count);
+        printf(GRAY "------------------------------\n" RESET);
         for (int i = line_count - 1; i >= 0; i--) {
             print_history(data[i]);
         }
@@ -86,6 +87,7 @@ int show_history() {
         }
         // Print from latest
         printf("\n\n[최근 10개 게임]\n");
+        printf(GRAY "------------------------------\n" RESET);
         for (int i = 9; i >= 0; i--) {
             print_history(data[i]);
         }
@@ -114,8 +116,6 @@ void print_history(char* data) {
     sscanf(data, "%lld %d %d %d %d %d\n",
         &l_time, &playmod, &number, &result, &turn, &time_sec);
     
-    printf(GRAY "------------------------------\n" RESET);
-    
     time_t t = (time_t)l_time;
     struct tm* tm_end = localtime(&t);
 
@@ -124,28 +124,28 @@ void print_history(char* data) {
     printf("%d:%02d ", tm_end->tm_hour, tm_end->tm_min);
     // 싱글 플레이 모드
     if (playmod == 1) {
-        printf("싱글 플레이 모드 ");
-        printf("[" YELLOW "성공" RESET "]\n");
+        printf("[" YELLOW "성공" RESET "] ");
+        printf("싱글 플레이 모드 / ");
     }
     // 컴퓨터 대전 모드
     else if (playmod == 2) {
-        printf("컴퓨터 대전 모드 ");
         if (result == 1) {
-            printf("[" BLUE "승리" RESET "]\n");
+            printf("[" BLUE "승리" RESET "] ");
         }
         else {
-            printf("[" RED "패배" RESET "]\n");
+            printf("[" RED "패배" RESET "] ");
         }
+        printf("컴퓨터 대전 모드 / ");
     }
     // 턴 제한 모드
     else {
-        printf("턴 제한 모드 ");
         if (result == 1) {
-            printf("[" BLUE "성공" RESET "]\n");
+            printf("[" BLUE "성공" RESET "] ");
         }
         else {
-            printf("[" RED "실패" RESET "]\n");
+            printf("[" RED "실패" RESET "] ");
         }
+        printf("턴 제한 모드 / ");
     }
 
     // 시간
