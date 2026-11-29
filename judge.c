@@ -111,12 +111,16 @@ void judge_string(char* dest, int answer, int guess) {
     int guess_arr[4] = {0};
 
     // answer, guess 배열로 분리
-    int idx = 0;
-    while (answer != 0) {
-        answer_arr[number_digit - 1 + idx++] = answer % 10;
-        guess_arr[number_digit - 1 + idx++] = guess % 10;
+    for (int i = number_digit - 1; i >= 0; i--) {
+        answer_arr[i] = answer % 10;
         answer /= 10;
+        guess_arr[i] = guess % 10;
         guess /= 10;
+    }
+
+    for (int i = 0; i < number_digit; i++) {
+        printf("%d", answer_arr[i]);
+        printf("%d", guess_arr[i]);
     }
 
     int s_count = 0;
