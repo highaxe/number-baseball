@@ -64,7 +64,7 @@ void single_play_mode(void) {
         }
 
         // 게임 진행 상황 출력
-        for (int i = 0; i < turn - 1; i++) {
+        for (int i = 0; i < 256 && i < turn - 1; i++) {
             printf("%s", arr[i]);
             putchar('\n');
         }
@@ -108,8 +108,10 @@ void single_play_mode(void) {
         if (correct) break;
 
         // 문자열에 저장
-        sprintf(arr[turn - 1], "[%d턴] %d ", turn, guess);
-        judge_string(arr[turn - 1] + strlen(arr[turn - 1]), answer, guess);
+        if (turn <= 256) {
+            sprintf(arr[turn - 1], "[%d턴] %d ", turn, guess);
+            judge_string(arr[turn - 1] + strlen(arr[turn - 1]), answer, guess);
+        }
 
         // 턴 수 증가
         turn++;
