@@ -16,6 +16,9 @@ int result_screen(int playmod, int number, bool result, int turn, int time_sec);
 int save_history(time_t end_time, int playmod, int number, bool result, int turn, int time_sec);
 
 // 글자 색깔
+#ifndef SINGLE_COL
+    #define SINGLE_COL "\x1b[38;2;250;225;180m"
+#endif
 #ifndef GRAY
     #define GRAY "\033[90m"
 #endif
@@ -38,7 +41,8 @@ void single_play_mode(void) {
     
     printf(
         "----------------------------------------\n"
-        "             [싱글 플레이]\n"
+        "             [" SINGLE_COL "싱글 플레이" RESET "]\n"
+        "\n"
         "1~9 사이의 서로 다른 %d자리 숫자를 맞혀보세요\n"
         "(중도 포기: q)\n"
         "\n", number_digit
@@ -48,11 +52,7 @@ void single_play_mode(void) {
     if (debug == true) {
         printf(GRAY "[디버그] 정답: %d\n" RESET, answer);
     }
-
-    /*
-    printf("\n===== 싱글 플레이 모드 =====\n");
-    printf("1~9 사이의 서로 다른 %d자리 숫자를 맞혀보세요 (중도 포기: q)\n", number_digit);
-    */
+    
     while (1) {
 
         printf("[%d턴] 숫자: ", turn + 1);

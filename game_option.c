@@ -5,6 +5,20 @@ int number_digit = 3;
 bool hide_ball = false;
 bool hide_strike = false;
 
+// 글자 색깔
+#ifndef GRAY
+    #define GRAY "\033[90m"
+#endif
+#ifndef ON_COL
+    #define ON_COL "\x1b[38;2;100;250;50m"
+#endif
+#ifndef OFF_COL
+    #define OFF_COL "\x1b[38;2;250;70;70m"
+#endif
+#ifndef RESET
+    #define RESET "\033[0m"
+#endif
+
 void game_option(void) {
     int choice;
     int digit;
@@ -30,35 +44,35 @@ void game_option(void) {
         system("cls");
 
 
+        // 화면 출력
         printf(
             "----------------------------------------\n"
-            "             [게임 옵션]\n"
+            "             [" GRAY "게임 옵션" RESET "]\n"
             "\n"
-            "   숫자 자릿수: %d\n"
-            "   볼 숨기기: %s\n"
-            "   스트라이크 숨기기: %s\n"
+        );
+        printf("   숫자 자릿수: %d\n", number_digit);
+        if (hide_ball == true) {
+            printf("   볼 숨기기: " ON_COL "ON" RESET "\n");
+        }
+        else {
+            printf("   볼 숨기기: " OFF_COL "OFF" RESET "\n");
+        }
+        if (hide_strike == true) {
+            printf("   스트라이크 숨기기: " ON_COL "ON" RESET "\n");
+        }
+        else {
+            printf("   스트라이크 숨기기: " OFF_COL "OFF" RESET "\n");
+        }
+        printf(
             "\n"
             "   [0] 메뉴로 돌아가기\n"
             "   [1] 자릿수 변경\n"
             "   [2] 볼 숨기기 전환\n"
             "   [3] 스트라이크 숨기기 전환\n"
             "\n"
-            "----------------------------------------\n",
-            number_digit,
-            hide_ball ? "ON" : "OFF",
-            hide_strike ? "ON" : "OFF"
+            "----------------------------------------\n"
         );
-        /*
-        printf("\n===== 게임 옵션 =====\n");
-        printf("현재 자릿수: %d\n", number_digit);
-        printf("볼 숨기기: %s\n", hide_ball ? "ON" : "OFF");
-        printf("스트라이크 숨기기: %s\n", hide_strike ? "ON" : "OFF");
-        printf("=====================\n");
-        printf("1. 자릿수 변경\n");
-        printf("2. 볼 숨기기 전환\n");
-        printf("3. 스트라이크 숨기기 전환\n");
-        printf("0. 메인 메뉴로 돌아가기\n\n");
-        */
+        
         // 메시지 출력
         if (printno == 1) printf("%s", wrong_input);
         else if (printno == 2) printf("%s", digit_change);

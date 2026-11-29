@@ -15,6 +15,9 @@ int result_screen(int playmod, int number, bool result, int turn, int time_sec);
 int save_history(time_t end_time, int playmod, int number, bool result, int turn, int time_sec);
 
 // 글자 색깔
+#ifndef TURN_LIMIT_TITLE_COL
+    #define TURN_LIMIT_TITLE_COL "\x1b[38;2;225;175;250m"
+#endif
 #ifndef GRAY
     #define GRAY "\033[90m"
 #endif
@@ -40,7 +43,8 @@ void turn_limit_mode(void) {
 
     printf(
         "----------------------------------------\n"
-        "             [턴 제한 모드]\n"
+        "             [" TURN_LIMIT_TITLE_COL "턴 제한 모드" RESET "]\n"
+        "\n"
         "%d턴 안에 정답을 맞혀보세요!\n"
         "(중도 포기: q)\n"
         "\n", MAX_TURNS
@@ -51,14 +55,9 @@ void turn_limit_mode(void) {
         printf(GRAY "[디버그] 정답: %d\n" RESET, answer);
     }
 
-    /*
-    printf("\n===== 턴 제한 모드 =====\n");
-    printf("최대 %d번 안에 정답을 맞혀보세요!\n", MAX_TURNS);
-    */
     // 턴
     while (turns_used < MAX_TURNS) {
 
-        
         // printf("\n남은 턴: %d\n", MAX_TURNS - turns_used);
         printf("[%d턴] 숫자: ", turns_used + 1);
 

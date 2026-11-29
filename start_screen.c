@@ -7,6 +7,14 @@ void turn_limit_mode(void);
 void game_option(void);
 int show_history();
 
+// 글자 색깔
+#ifndef TITLE_COL
+    #define TITLE_COL "\x1b[38;2;250;250;180m"
+#endif
+#ifndef RESET
+    #define RESET "\033[0m"
+#endif
+
 void menu(){
     char input[20];
 
@@ -15,25 +23,11 @@ void menu(){
         // 화면 클리어
         system("cls");
         
-        // 출력
-        /*
-        printf("\n====================================\n");
-        printf("          OSS 숫자야구 게임          \n");
-        printf("====================================\n");
-        printf("1. 싱글 플레이\n");
-        printf("2. 컴퓨터 대전\n");
-        printf("3. 턴 제한 모드\n");
-        printf("4. 전적 조회\n");
-        printf("5. 옵션\n");
-        printf("6. 종료\n");
-        printf("====================================\n");
-        printf("메뉴를 선택하세요: ");
-        */
-
+        // 화면 출력
         printf(
             "----------------------------------------\n"
             "\n"
-            "             [숫자야구 게임]\n"
+            "             [" TITLE_COL "숫자야구 게임" RESET "]\n"
             "\n"
             "      1. 싱글 플레이\n"
             "      2. 컴퓨터 대전\n"
@@ -47,7 +41,7 @@ void menu(){
         );
         if(scanf("%s", input)!=1)continue;
         
-        //6번이나 "exit" 입력 시 종료
+        // 6번이나 "exit" 입력 시 종료
         if(strcmp(input, "6") == 0 || strcmp(input, "exit") == 0){
             printf("프로그램을 종료합니다\n");
             break;
@@ -57,7 +51,7 @@ void menu(){
         char ch;
         while ((ch = getchar() != '\n') && ch != EOF);
         
-        //번호에 따른 함수 호출
+        // 번호에 따른 함수 호출
         if(strcmp(input, "1") == 0){
             //싱글플레이
             single_play_mode();
