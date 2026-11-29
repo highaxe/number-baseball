@@ -6,6 +6,7 @@ extern int number_digit;
 extern bool debug;
 
 int rule_enabled[5] = {1, 1, 1, 1, 1};
+int mystery_max_turn = 30;
 
 void generate_answer(int digit, int* answer);
 int is_game_quit(const char* input);
@@ -28,13 +29,12 @@ void mystery_mode(void) {
     printf("\n===== 미스터리 모드 =====\n");
     printf("중도 포기: q\n");
 
-    while (1) {
+    while (turn <= mystery_max_turn) {
         do {
-         rule = rand() % 5;
-        } 
-        while (rule_enabled[rule] == 0);
+        rule = rand() % 5;
+        } while (rule_enabled[rule] == 0);
 
-        printf("\n===== %d턴 =====\n", turn);
+    printf("\n===== %d / %d턴 =====\n", turn, mystery_max_turn);
 
         if (debug) {
             printf("[디버그] 정답: %d\n", answer);
@@ -131,6 +131,10 @@ void mystery_mode(void) {
 
         turn++;
     }
+    printf("\n===== 게임 실패 =====\n");
+    printf("제한 턴을 모두 소모했습니다.\n");
+    printf("정답: %d\n", answer);
+    printf("소요 턴: %d\n", turn - 1);
 }
 
 void mystery_info(void) {
@@ -149,7 +153,9 @@ void mystery_info(void) {
     printf("최소 하나의 제한 규칙은 활성화되어 있어야 합니다.\n");
     printf("제한 규칙을 위반하면 다시 입력해야 합니다.\n");
     printf("잘못된 입력은 턴을 소모하지 않습니다.\n");
-    printf("정답을 맞히면 게임이 종료됩니다.\n");
+    printf("최대 %d턴 이내에 정답을 맞혀야 합니다.\n", mystery_max_turn);
+    printf("정답을 맞히면 승리합니다.\n");
+    printf("제한 턴을 모두 소모하면 패배합니다.\n");
     printf("=============================\n");
 }
 
