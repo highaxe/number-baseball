@@ -14,6 +14,14 @@ bool judge(int answer, int guess, int* strike, int* ball, bool print_judge);
 int result_screen(int playmod, int number, bool result, int turn, int time_sec);
 int save_history(time_t end_time, int playmod, int number, bool result, int turn, int time_sec);
 
+// 글자 색깔
+#ifndef GRAY
+    #define GRAY "\033[90m"
+#endif
+#ifndef RESET
+    #define RESET "\033[0m"
+#endif
+
 void turn_limit_mode(void) {
 
     int answer = 0;
@@ -30,18 +38,29 @@ void turn_limit_mode(void) {
     system("cls");
     
 
+    printf(
+        "----------------------------------------\n"
+        "             [턴 제한 모드]\n"
+        "%d턴 안에 정답을 맞혀보세요!\n"
+        "(중도 포기: q)\n"
+        "\n", MAX_TURNS
+    );
+
+    // 디버그 모드 정답 표시
+    if (debug == true) {
+        printf(GRAY "[디버그] 정답: %d\n" RESET, answer);
+    }
+
+    /*
     printf("\n===== 턴 제한 모드 =====\n");
     printf("최대 %d번 안에 정답을 맞혀보세요!\n", MAX_TURNS);
-
+    */
     // 턴
     while (turns_used < MAX_TURNS) {
 
-        // 디버그 모드 정답 표시
-        if (debug == true) printf("[디버그] 정답: %d\n", answer);
-
-        printf("\n남은 턴: %d\n", MAX_TURNS - turns_used);
-        printf("%d자리 숫자 입력: ", number_digit);
-
+        
+        // printf("\n남은 턴: %d\n", MAX_TURNS - turns_used);
+        printf("[%d턴] 숫자: ", turns_used + 1);
 
         // 입력
         char input[100];
@@ -64,7 +83,6 @@ void turn_limit_mode(void) {
         // 판정
         int guess = atoi(input);
         correct = judge(answer, guess, NULL, NULL, true);
-        printf("\n");
 
         // 정답
         if (correct) {

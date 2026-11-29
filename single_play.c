@@ -15,6 +15,14 @@ bool judge(int answer, int guess, int* strike, int* ball, bool print_judge);
 int result_screen(int playmod, int number, bool result, int turn, int time_sec);
 int save_history(time_t end_time, int playmod, int number, bool result, int turn, int time_sec);
 
+// 글자 색깔
+#ifndef GRAY
+    #define GRAY "\033[90m"
+#endif
+#ifndef RESET
+    #define RESET "\033[0m"
+#endif
+
 void single_play_mode(void) {
 
     int answer = 0;                 //정답 숫자(정수형)
@@ -28,15 +36,26 @@ void single_play_mode(void) {
     // 화면 클리어
     system("cls");
     
+    printf(
+        "----------------------------------------\n"
+        "             [싱글 플레이]\n"
+        "1~9 사이의 서로 다른 %d자리 숫자를 맞혀보세요\n"
+        "(중도 포기: q)\n"
+        "\n", number_digit
+    );
+    
+    // 디버그 모드 정답 표시
+    if (debug == true) {
+        printf(GRAY "[디버그] 정답: %d\n" RESET, answer);
+    }
+
+    /*
     printf("\n===== 싱글 플레이 모드 =====\n");
     printf("1~9 사이의 서로 다른 %d자리 숫자를 맞혀보세요 (중도 포기: q)\n", number_digit);
-
+    */
     while (1) {
 
-        // 디버그 모드 정답 표시
-        if (debug == true) printf("[디버그] 정답: %d\n", answer);
-
-        printf("\n[%d턴] %d자리 숫자 입력: ", turn + 1, number_digit);
+        printf("[%d턴] 숫자: ", turn + 1);
 
         if (scanf("%s", input) != 1) {  //사용자에게 숫자로 쓰인 문자열 스캔, 정상적으로 글자 입력 받지 못했을 경우 예외처리
             int ch;
@@ -61,7 +80,6 @@ void single_play_mode(void) {
         int guess = atoi(input);    //입력받은 문자열을 정수로 변환
          
         bool correct = judge(answer, guess, NULL, NULL, true);      //싱글 플레이는 항상 판정 결과 출력해야해서 print_judge를 true로 설정
-        printf("\n");
 
         if (correct) {
             break;              //정답이면 while 루프 탈출

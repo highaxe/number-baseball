@@ -95,16 +95,11 @@ bool judge(int answer, int guess, int* strike, int* ball, bool print_judge) {   
             } else{
                 printf("%dB ",b_cnt);
             }
+            putchar('\n');
         }
 
 
     }
-
-
-
-
-
-
 
     return (s_cnt == number_digit);
 }

@@ -29,6 +29,26 @@ void game_option(void) {
         // 화면 클리어
         system("cls");
 
+
+        printf(
+            "----------------------------------------\n"
+            "             [게임 옵션]\n"
+            "\n"
+            "   숫자 자릿수: %d\n"
+            "   볼 숨기기: %s\n"
+            "   스트라이크 숨기기: %s\n"
+            "\n"
+            "   [0] 메뉴로 돌아가기\n"
+            "   [1] 자릿수 변경\n"
+            "   [2] 볼 숨기기 전환\n"
+            "   [3] 스트라이크 숨기기 전환\n"
+            "\n"
+            "----------------------------------------\n",
+            number_digit,
+            hide_ball ? "ON" : "OFF",
+            hide_strike ? "ON" : "OFF"
+        );
+        /*
         printf("\n===== 게임 옵션 =====\n");
         printf("현재 자릿수: %d\n", number_digit);
         printf("볼 숨기기: %s\n", hide_ball ? "ON" : "OFF");
@@ -38,7 +58,7 @@ void game_option(void) {
         printf("2. 볼 숨기기 전환\n");
         printf("3. 스트라이크 숨기기 전환\n");
         printf("0. 메인 메뉴로 돌아가기\n\n");
-
+        */
         // 메시지 출력
         if (printno == 1) printf("%s", wrong_input);
         else if (printno == 2) printf("%s", digit_change);
@@ -51,8 +71,7 @@ void game_option(void) {
         // 초기화
         printno = 0;
 
-        printf("선택: ");
-
+        printf("입력: ");
         if (scanf("%d", &choice) != 1) {
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF);
@@ -64,7 +83,7 @@ void game_option(void) {
             return;
         }
         else if (choice == 1) {
-            printf("자릿수 입력 (3 또는 4): ");
+            printf("변경할 자릿수 (3 또는 4): ");
 
             if (scanf("%d", &digit) != 1) {
                 int ch;
