@@ -7,7 +7,7 @@ extern int number_digit;
 extern bool debug;
 
 //외부 모듈 함수를 선언
-void generate_answer(int n, int answer[]);
+void generate_answer(int digit, int* answer);
 int is_game_quit(const char *input);
 int validate_input(const char *input, int digit_len);
 bool judge(int answer, int guess, int* strike, int* ball, bool print_judge);
@@ -45,14 +45,13 @@ void computer_play_mode(void) {
     
     */
     
-     int answer = 0;                 //정답 숫자(정수형)
+    int my_answer = 0;                 //내가 맞출 정답 숫자(정수형)
+    int com_answer = 0;                //컴퓨터 정답 숫자(정수형)
     int turn = 0;                   //게임 턴 수
     char input[20];                 //사용자 입력을 저장할 문자 배열
     
-    generate_answer(number_digit, &answer); //내가 맞출 정답 난수 생성
-    int my_answer = answer; // 내가 맞출 정답 난수 저장
-    generate_answer(number_digit, &answer); // 컴퓨터가 맞출 정답 난수 생성
-    int com_answer = answer; // 컴퓨터가 맞출 정답 난수 저장
+    generate_answer(number_digit, &my_answer); //내가 맞출 정답 난수 생성
+    generate_answer(number_digit, &com_answer); // 컴퓨터가 맞출 정답 난수 생성
     
     time_t start_time = time(NULL);   // 게임 시작 시각 기록
     
