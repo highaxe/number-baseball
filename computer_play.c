@@ -14,6 +14,17 @@ bool judge(int answer, int guess, int* strike, int* ball, bool print_judge);
 int result_screen(int playmod, int number, bool result, int turn, int time_sec);
 int save_history(time_t end_time, int playmod, int number, bool result, int turn, int time_sec);
 
+// 글자 색깔
+#ifndef COM_TITLE_COL
+    #define COM_TITLE_COL "\x1b[38;2;130;210;250m"
+#endif
+#ifndef GRAY
+    #define GRAY "\033[90m"
+#endif
+#ifndef RESET
+    #define RESET "\033[0m"
+#endif
+
 void computer_play_mode(void) {
 
     /*
@@ -44,6 +55,17 @@ void computer_play_mode(void) {
     정답이 될 수 없으므로 possible[i] = false로 지워서 다음 턴 정답 확률 상승
     
     */
+
+
+    
+
+
+
+
+
+
+
+
     
     int my_answer = 0;                 //내가 맞출 정답 숫자(정수형)
     int com_answer = 0;                //컴퓨터 정답 숫자(정수형)
