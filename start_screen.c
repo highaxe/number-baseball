@@ -6,7 +6,9 @@ void single_play_mode(void);
 void turn_limit_mode(void);
 void game_option(void);
 int show_history();
+void computer_play_mode(void);
 void mystery_menu();
+void sound_menu(void);
 
 // 글자 색깔
 #ifndef TITLE_COL

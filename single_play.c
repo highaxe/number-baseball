@@ -33,8 +33,7 @@ void single_play_mode(void) {
 
     int answer = 0;                 //정답 숫자(정수형)
     int turn = 1;                   //게임 턴 수
-    char input[20] = "123";         //사용자 입력을 저장할 문자 배열
-    // 초기값 123 필요함 (처음 들어왔을 때 에러 메시지 나오지 않게)
+    char input[20] = "";            //사용자 입력을 저장할 문자 배열
 
     generate_answer(number_digit, &answer);  //정답 난수 생성(FR_003)
 
@@ -75,13 +74,15 @@ void single_play_mode(void) {
             "----------------------------------------\n"
         );
 
-        // 직전의 에러 메시지 출력
-        validate_input(input, number_digit);
+        // 이전 입력이 존재할 경우에만 에러 메시지 출력
+        if (input[0] != '\0') {
+            validate_input(input, number_digit);
+        }
 
         // 입력받기
         printf("[%d턴] 숫자: ", turn);
 
-        if (scanf("%s", input) != 1) {
+        if (scanf("%19s", input) != 1) {
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF);
             continue;
