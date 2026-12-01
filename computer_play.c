@@ -158,7 +158,7 @@ void computer_play_mode(void) {
     
     // 3. 턴제 공방 루프 ( 플레이어 턴 -> 컴퓨터 턴 )
     turn = 1;
-    strcpy(input, "123");         // 첫 화면 에러 메시지 방지하기 위해 더미값
+    strcpy(input, (number_digit == 3) ? "123" : "1234");        // 첫 화면 에러 메시지 방지하기 위해 더미값
     char log_list[256][128];      // 매 턴 진행 기록 저장 배열
 
     while (1) {
@@ -263,7 +263,7 @@ void computer_play_mode(void) {
                 judge(com_list[i], com_guess, &temp_s, &temp_b, false); // 가상 정답(com_list[i])과 컴퓨터 추측값(com_guess)으로 판정 수행
 
                 if (temp_s != com_s || temp_b != com_b) {
-                    if (rand() % 100 < filter_rate) {     // 설정된 소거 확률에 따라 후보 제거
+                    if (com_list[i] == com_guess || rand() % 100 < filter_rate) {     // 방금 추측한 오답(com_guess)은 무조건 제거, 나머지는 소거 확률에 따라 제거
                         possible[i] = false;                // 후보군 소거
                         remain_cnt--;                       // 후보군 소거 시 남은 후보 수 감소
                 }
