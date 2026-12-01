@@ -1,7 +1,12 @@
+
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 int number_digit = 3;
+
+// sound.c에 선언된 사운드 설정 변수
+extern bool sound_enabled;
 
 // 글자 색깔
 #ifndef OPTION_TITLE_COL
@@ -29,11 +34,21 @@ void game_option(void) {
             "             [" OPTION_TITLE_COL "게임 옵션" RESET "]\n"
             "\n"
         );
+
         printf("   숫자 자릿수: %d\n", number_digit);
+
+        if (sound_enabled) {
+            printf("   사운드: ON\n");
+        }
+        else {
+            printf("   사운드: OFF\n");
+        }
+
         printf(
             "\n"
             "   [0] 메뉴로 돌아가기\n"
             "   [1] 자릿수 변경\n"
+            "   [2] 사운드 ON/OFF\n"
             "\n"
             "----------------------------------------\n"
         );
@@ -43,6 +58,8 @@ void game_option(void) {
         else if (printno == 2) printf("자릿수가 변경되었습니다.\n");
         else if (printno == 3) printf("3 또는 4만 선택할 수 있습니다.\n");
         else if (printno == 4) printf("잘못된 메뉴 번호입니다.\n");
+        else if (printno == 5) printf("사운드가 활성화되었습니다.\n");
+        else if (printno == 6) printf("사운드가 비활성화되었습니다.\n");
 
         // 초기화
         printno = 0;
@@ -75,6 +92,18 @@ void game_option(void) {
             }
             else {
                 printno = 3;
+            }
+        }
+
+        // 사운드 ON/OFF
+        else if (choice == 2) {
+            sound_enabled = !sound_enabled;
+
+            if (sound_enabled) {
+                printno = 5;
+            }
+            else {
+                printno = 6;
             }
         }
 
