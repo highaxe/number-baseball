@@ -229,7 +229,6 @@ void mystery_mode(void) {
     
     // 결과 저장
     save_history(end_time, 4, answer, correct, turn, time_sec);
-
 }
 
 void mystery_info(void) {
@@ -256,6 +255,11 @@ void mystery_info(void) {
     printf("정답을 맞히면 승리합니다.\n");
     printf("제한 턴을 모두 소모하면 패배합니다.\n");
     printf("=============================\n");
+
+    // Enter 입력
+    printf("[Enter] 메뉴로 돌아가기\n");
+    while (getchar() != '\n');
+    
 }
 
 void mystery_rule_setting(void) {
@@ -323,9 +327,9 @@ void mystery_menu(void) {
         printf("0. 메인 메뉴로 돌아가기\n");
         printf("선택: ");
 
+        // 입력받기
         if (scanf("%d", &choice) != 1) {
             int ch;
-
             while ((ch = getchar()) != '\n' && ch != EOF);
 
             if (ch == EOF) {
@@ -335,6 +339,9 @@ void mystery_menu(void) {
             printf("잘못된 입력입니다.\n");
             continue;
         }
+
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF);
 
         if (choice == 1) {
             mystery_mode();
