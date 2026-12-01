@@ -151,7 +151,7 @@ void computer_play_mode(void) {
 
     time_t start_time = time(NULL);   // 게임 시작 시각 기록
 
-    int remain_cnt = total_cnt;
+    int remain_cnt = total_cnt;       // 남은 후보 개수 초기화, 처음에는 전체 후보 수와 동일
     
     // 3. 턴제 공방 루프 ( 플레이어 턴 -> 컴퓨터 턴 )
     turn = 1;
@@ -252,6 +252,20 @@ void computer_play_mode(void) {
             result_screen(2, my_answer, false, turn, time_sec);
             return;
         }
+
+        // [3] 컴퓨터가 후보군을 소거
+        for (int i = 0; i < total_cnt; i++) {   
+            if (possible[i]) {
+                int temp_s = 0, temp_b = 0;             // 후보군 소거 위한 임시 S/B 변수
+                judge(com_list[i], com_guess, &temp_s, &temp_b, false); // 가상 정답(com_list[i])과 컴퓨터 추측값(com_guess)으로 판정 수행
+
+                if (temp_s != com_s || temp_b != com_b) {
+                    possible[i] = false;                // 후보군 소거
+                    remain_cnt--;                       // 후보군 소거 시 남은 후보 수 감소
+                }
+            }
+        }
+
 
          // 이번 턴 나 & 컴퓨터 결과를 진행 기록 배열에 저장
         if (turn <= 256) {
