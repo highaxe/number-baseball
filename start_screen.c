@@ -41,7 +41,7 @@ void menu(){
             "----------------------------------------\n"
             "메뉴 선택: "
         );
-        if(scanf("%s", input)!=1)continue;
+        if(scanf("%19s", input)!=1)continue;
         
         // 7번이나 "exit" 입력 시 종료
         if(strcmp(input, "7") == 0 || strcmp(input, "exit") == 0){
@@ -50,8 +50,8 @@ void menu(){
         }
 
         // \n 제거
-        char ch;
-        while ((ch = getchar() != '\n') && ch != EOF);
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF);
         
         // 번호에 따른 함수 호출
         if(strcmp(input, "1") == 0){

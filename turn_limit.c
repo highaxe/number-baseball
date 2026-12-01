@@ -87,12 +87,12 @@ void turn_limit_mode(void) {
 
         // 입력받기
         printf("[%d턴] 숫자: ", turn);
-        if (scanf("%s", input) != 1) {
+        if (scanf("%99s", input) != 1) {
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF);
         }
         int ch;
-        while ((ch = getchar() != '\n') && ch != EOF);
+        while ((ch = getchar()) != '\n' && ch != EOF);
 
         // 'q' 입력 시 게임 종료
         if (is_game_quit(input)) {

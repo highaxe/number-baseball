@@ -82,7 +82,7 @@ void single_play_mode(void) {
         // 입력받기
         printf("[%d턴] 숫자: ", turn);
 
-        if (scanf("%s", input) != 1) {
+        if (scanf("%19s", input) != 1) {
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF);
             continue;
