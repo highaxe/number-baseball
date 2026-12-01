@@ -209,15 +209,8 @@ void mystery_mode(void) {
             printf("%dS %dB\n", strike, ball);
         }
 
-        if (correct) {
-            break;
-            /*
-            printf("\n정답입니다!\n");
-            printf("정답: %d\n", answer);
-            printf("소요 턴: %d\n", turn);
-            return;
-            */
-        }
+        // 성공
+        if (correct) break;
 
         turn++;
     }
