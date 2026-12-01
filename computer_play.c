@@ -159,7 +159,7 @@ void computer_play_mode(void) {
     // 3. 턴제 공방 루프 ( 플레이어 턴 -> 컴퓨터 턴 )
     turn = 1;
     strcpy(input, (number_digit == 3) ? "123" : "1234");        // 첫 화면 에러 메시지 방지하기 위해 더미값
-    char log_list[256][128];      // 매 턴 진행 기록 저장 배열
+    char log_list[256][256];      // 매 턴 진행 기록 저장 배열
 
     while (1) {
         // 화면 클리어 및 상단 UI 출력
