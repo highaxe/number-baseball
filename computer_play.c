@@ -56,17 +56,56 @@ void computer_play_mode(void) {
     
     */
 
-
+    // 1. 난이도 설정
+    int level = 0; // 난이도 설정(1~2)
+    int max_pick = 20; // 난이도에 따라 컴퓨터 후보 추출 개수 설정(쉬움은 20개, 어려움은 50개)
+    bool wrong_level = false; // 난이도 입력 오류 여부
     
+    while(1){
+    // 화면 클리어
+    system("cls");
+    printf(
+            "----------------------------------------\n"
+            "             [" COM_TITLE_COL "컴퓨터 대전" RESET "]\n"
+            "\n"
+            "   컴퓨터 난이도를 선택하세요\n"
+            "\n"
+            "   [0] 메뉴로 돌아가기\n"
+            "   [1] 쉬움 (한 턴에 20개 후보 추론)\n"
+            "   [2] 어려움 (한 턴에 50개 후보 추론)\n"
+            "\n"
+            "----------------------------------------\n"
+        );
 
+        if (wrong_level) {
+            printf("잘못된 입력입니다. 0, 1, 2 중에서 선택해주세요.\n");
+            wrong_level = false;
+        }
 
+        printf("선택: ");
+        if (scanf("%d", &level) != 1) {             //입력이 정수가 아닌 경우
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            wrong_level = true;
+            continue;
+        }
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF);
 
-
-
-
-
-
+        if (level == 0) {
+            return; // 메인 메뉴 복귀
+        } else if (level == 1) {
+            max_pick = 20;      //한 턴에 20개 후보 추론
+            break;
+        } else if (level == 2) {
+            max_pick = 50;      //한 턴에 50개 후보 추론
+            break;
+        } else {
+            wrong_level = true; // 0,1,2 외의 입력하면 다시 입력하도록
+        }
+    }  
     
+    // 2. 정답 생성 및 후보 배열 초기화
     int my_answer = 0;                 //내가 맞출 정답 숫자(정수형)
     int com_answer = 0;                //컴퓨터 정답 숫자(정수형)
     int turn = 0;                   //게임 턴 수
@@ -77,8 +116,7 @@ void computer_play_mode(void) {
     
     time_t start_time = time(NULL);   // 게임 시작 시각 기록
     
-    // 화면 클리어
-    system("cls");
+    
 
 
 
