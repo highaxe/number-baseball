@@ -19,6 +19,7 @@
 1 - 싱글 플레이 모드
 2 - 컴퓨터 대전 모드
 3 - 턴 제한 모드
+4 - 미스터리 모드
 
 - int number
 정답 숫자
@@ -93,6 +94,17 @@ int result_screen(int playmod, int number, bool result, int turn, int time_sec) 
             printf("[" RED "실패" RESET "]\n\n");
         }
         printf("턴 제한 모드\n\n");
+    }
+    else if (playmod == 4) {
+        // 성공
+        if (result == 1) {
+            printf("[" YELLOW "성공" RESET "]\n\n");
+        }
+        // 실패
+        else {
+            printf("[" RED "실패" RESET "]\n\n");
+        }
+        printf("미스터리 모드\n\n");
     }
     else {
         printf(RED "유효하지 않은 playmod 변수값\n" RESET);

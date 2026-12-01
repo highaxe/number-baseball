@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <time.h>
 
 extern int number_digit;
 extern bool debug;
@@ -28,8 +29,12 @@ void mystery_mode(void) {
     int sum;
     int valid;
     char input[20];
+    bool correct;
 
     generate_answer(number_digit, &answer);
+
+    // 시작 시간
+    time_t start_time = time(NULL);
 
     printf("\n===== 미스터리 모드 =====\n");
     printf("중도 포기: q\n");
@@ -94,11 +99,16 @@ void mystery_mode(void) {
         }
 
         while (1) {
+
+            // 입력받기
             printf("%d자리 숫자 입력: ", number_digit);
 
-            if (scanf("%19s", input) != 1) {
+            if (scanf("%19s", input) == EOF) {
                 return;
             }
+            
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
 
             if (is_game_quit(input)) {
                 return;
@@ -181,7 +191,7 @@ void mystery_mode(void) {
 
         guess = atoi(input);
 
-        bool correct = judge(answer, guess, &strike, &ball, false);
+        correct = judge(answer, guess, &strike, &ball, false);
 
         if (rule == 1) {
             printf("%dS ?B\n", strike);
@@ -200,19 +210,33 @@ void mystery_mode(void) {
         }
 
         if (correct) {
+            break;
+            /*
             printf("\n정답입니다!\n");
             printf("정답: %d\n", answer);
             printf("소요 턴: %d\n", turn);
             return;
+            */
         }
 
         turn++;
     }
 
-    printf("\n===== 게임 실패 =====\n");
-    printf("제한 턴을 모두 소모했습니다.\n");
-    printf("정답: %d\n", answer);
-    printf("소요 턴: %d\n", turn - 1);
+    // 턴 조정
+    if (correct == false) turn--;
+
+    // 종료 시간
+    time_t end_time = time(NULL);
+
+    // 경과 시간
+    int time_sec = (int)difftime(end_time, start_time);
+
+    // 결과 화면
+    result_screen(4, answer, correct, turn, time_sec);
+    
+    // 결과 저장
+    save_history(end_time, 4, answer, correct, turn, time_sec);
+
 }
 
 void mystery_info(void) {

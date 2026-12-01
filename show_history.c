@@ -138,7 +138,7 @@ void print_history(char* data) {
         printf("컴퓨터 대전 모드 / ");
     }
     // 턴 제한 모드
-    else {
+    else if (playmod == 3) {
         if (result == 1) {
             printf("[" BLUE "성공" RESET "] ");
         }
@@ -146,6 +146,15 @@ void print_history(char* data) {
             printf("[" RED "실패" RESET "] ");
         }
         printf("턴 제한 모드 / ");
+    }
+    else if (playmod == 4) {
+        if (result == 1) {
+            printf("[" BLUE "성공" RESET "] ");
+        }
+        else {
+            printf("[" RED "실패" RESET "] ");
+        }
+        printf("미스터리 모드 / ");
     }
 
     // 시간
