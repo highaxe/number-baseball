@@ -24,7 +24,6 @@ bool debug = true;
 int main() {
 	// 한글 깨짐 제거
 	SetConsoleOutputCP(CP_UTF8);
-
 	menu();
 
 	return 0;

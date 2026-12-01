@@ -19,3 +19,17 @@ void sound_ball(void) {
 void sound_out(void) {
     play_sound(250, 300);
 }
+
+// 게임 성공 효과음
+void sound_win(void) {
+    play_sound(500, 120);
+    play_sound(700, 120);
+    play_sound(1000, 200);
+}
+
+// 게임 실패 효과음
+void sound_lose(void) {
+    play_sound(600, 150);
+    play_sound(400, 150);
+    play_sound(200, 250);
+}

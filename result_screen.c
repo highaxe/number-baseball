@@ -124,8 +124,17 @@ int result_screen(int playmod, int number, bool result, int turn, int time_sec) 
         printf("%d분 ", (time_sec % 3600) / 60);
     printf("%d초\n\n", time_sec % 60);
 
+    
     printf("[Enter] 메뉴로 돌아가기\n");
     printf(GRAY "------------------------------\n" RESET);
+
+    // 게임 결과에 따른 효과음 재생
+    if (result == true) {
+        sound_win();
+    }
+    else {
+        sound_lose();
+    }
 
     // Enter 입력
     while (getchar() != '\n');
