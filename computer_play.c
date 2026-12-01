@@ -253,9 +253,17 @@ void computer_play_mode(void) {
             return;
         }
 
-       
+         // 이번 턴 나 & 컴퓨터 결과를 진행 기록 배열에 저장
+        if (turn <= 256) {
+            char my_res[64];
+            char com_res[64];
+            judge_string(my_res, my_answer, my_guess);
+            judge_string(com_res, com_answer, com_guess);
 
-
+            sprintf(log_list[turn - 1], "[%d턴] 나: %d (%s) | 컴퓨터: %d (%s)",
+                    turn, my_guess, my_res, com_guess, com_res);
+        }
+        
         turn++;
     
 
