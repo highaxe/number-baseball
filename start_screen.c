@@ -6,6 +6,7 @@ void single_play_mode(void);
 void turn_limit_mode(void);
 void game_option(void);
 int show_history();
+void computer_play_mode(void);
 void mystery_menu();
 void sound_menu(void);
 
@@ -61,6 +62,8 @@ void menu(){
             sound_menu();
             single_play_mode();
         } else if(strcmp(input, "2") == 0){
+            //컴퓨터대전        
+            computer_play_mode();
             sound_menu();
             // 컴퓨터 대전 모드
         } else if(strcmp(input, "3") == 0){
