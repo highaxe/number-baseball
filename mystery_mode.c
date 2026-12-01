@@ -3,6 +3,28 @@
 #include <stdbool.h>
 #include <time.h>
 
+
+// 글자 색깔
+#ifndef MYSTERY_TITLE_COL
+    #define MYSTERY_TITLE_COL "\x1b[38;2;150;25;150m"
+#endif
+#ifndef OUT_COL
+    #define OUT_COL "\x1b[38;2;250;70;70m"
+#endif
+#ifndef BALL_COL
+    #define BALL_COL "\x1b[38;2;100;250;50m"
+#endif
+#ifndef STRIKE_COL
+    #define STRIKE_COL "\x1b[38;2;250;250;50m"
+#endif
+#ifndef GRAY
+    #define GRAY "\033[90m"
+#endif
+#ifndef RESET
+    #define RESET "\033[0m"
+#endif
+
+
 extern int number_digit;
 extern bool debug;
 
@@ -13,6 +35,7 @@ void generate_answer(int digit, int* answer);
 int is_game_quit(const char* input);
 int validate_input(const char* input, int digit_len);
 bool judge(int answer, int guess, int* strike, int* ball, bool print_judge);
+
 
 void mystery_mode(void) {
     int rule;
@@ -36,177 +59,243 @@ void mystery_mode(void) {
     // 시작 시간
     time_t start_time = time(NULL);
 
-    printf("\n===== 미스터리 모드 =====\n");
-    printf("중도 포기: q\n");
+    // 게임 진행 상황 담는 배열 (최대 30턴)
+    char turn_log[31][256];
+
+    // 유효하지 않은 입력일 시 규칙을 새로 정하지 않음
+    bool invalid_input = false;
 
     while (turn <= mystery_max_turn) {
-        do {
-            rule = rand() % 9;
-        } while (rule_enabled[rule] == 0);
 
-        printf("\n===== %d / %d턴 =====\n", turn, mystery_max_turn);
 
-        if (debug) {
-            printf("[디버그] 정답: %d\n", answer);
-            printf("[디버그] 규칙 번호: %d\n", rule);
+        // 화면 클리어
+        system("cls");
+
+
+        // 화면 출력
+        printf(
+            "----------------------------------------\n"
+            "             [" MYSTERY_TITLE_COL "미스터리 모드" RESET "]\n"
+            "\n"
+            "1~9 사이의 서로 다른 %d자리 숫자를 맞혀보세요\n"
+            "(중도 포기: q)\n"
+            "\n", number_digit
+        );
+
+        // 디버그 모드일 시 정답 표시
+        if (debug == true) {
+            printf(GRAY "[디버그] 정답: %d\n" RESET, answer);
         }
 
+        // 게임 진행 상황 출력
+        for (int i = 1; i <= turn - 1; i++) {
+            printf("%s", turn_log[i]);
+            putchar('\n');
+        }
+        putchar('\n');
+
+        // 현재 턴 출력
+        printf("%d / %d턴\n", turn, mystery_max_turn);
+
+        // 화면 나머지 출력
+        printf(
+            "\n"
+            "----------------------------------------\n"
+        );
+
+        // 새 턴일 때 규칙 고르기
+        if (invalid_input == false) {
+            do {
+                rule = rand() % 9;
+            } while (rule_enabled[rule] == 0);
+        }
+        
+        // 규칙 출력
         if (rule == 0) {
-            printf("제한 없음\n");
+            printf("[제한 없음]\n");
         }
         else if (rule == 1) {
-            printf("볼 봉인\n");
+            printf("[볼 봉인]\n");
         }
         else if (rule == 2) {
-            printf("스트라이크 봉인\n");
+            printf("[스트라이크 봉인]\n");
         }
         else if (rule == 3) {
-            ban_number = rand() % 9 + 1;
+            // 새 턴일 때만 재설정
+            if (invalid_input == false) {
+                ban_number = rand() % 9 + 1;
+            }
 
-            printf("숫자 금지\n");
-            printf("숫자 %d를 사용할 수 없습니다.\n", ban_number);
+            printf("[숫자 금지] 숫자 %d를 사용할 수 없습니다.\n", ban_number);
         }
         else if (rule == 4) {
-            fix_position = rand() % number_digit;
-            fix_number = rand() % 9 + 1;
+            // 새 턴일 때만 재설정
+            if (invalid_input == false) {
+                fix_position = rand() % number_digit;
+                fix_number = rand() % 9 + 1;
+            }
 
-            printf("위치 고정\n");
-            printf("%d번째 숫자는 %d여야 합니다.\n",
+            printf("[위치 고정] %d번째 숫자는 %d여야 합니다.\n",
                 fix_position + 1, fix_number);
         }
         else if (rule == 5) {
-            min_sum = number_digit * (number_digit + 1) / 2;
-            max_sum = number_digit * (19 - number_digit) / 2;
+            // 새 턴일 때만 재설정
+            if (invalid_input == false) {
+                min_sum = number_digit * (number_digit + 1) / 2;
+                max_sum = number_digit * (19 - number_digit) / 2;
 
-            lower_sum = min_sum + rand() % (max_sum - min_sum - 6 + 1);
-            upper_sum = lower_sum + 6;
-
-            printf("합계 제한\n");
-            printf("각 자릿수의 합은 %d 이상 %d 이하여야 합니다.\n",
+                lower_sum = min_sum + rand() % (max_sum - min_sum - 6 + 1);
+                upper_sum = lower_sum + 6;    
+            }
+            
+            printf("[합계 범위] 각 자릿수의 합은 %d 이상 %d 이하여야 합니다.\n",
                 lower_sum, upper_sum);
         }
         else if (rule == 6) {
-            printf("오름차순 제한\n");
-            printf("숫자를 오름차순으로 입력해야 합니다.\n");
+            printf("[오름차순] 숫자를 오름차순으로 입력해야 합니다.\n");
         }
         else if (rule == 7) {
-            printf("내림차순 제한\n");
-            printf("숫자를 내림차순으로 입력해야 합니다.\n");
+            printf("[내림차순] 숫자를 내림차순으로 입력해야 합니다.\n");
         }
         else if (rule == 8) {
-            printf("통합 판정\n");
-            printf("스트라이크와 볼의 합만 공개됩니다.\n");
+            printf("[통합 판정] 스트라이크와 볼의 합만 공개됩니다.\n");
         }
 
-        while (1) {
 
-            // 입력받기
-            printf("%d자리 숫자 입력: ", number_digit);
+        // 입력받기
+        printf("입력: ");
 
-            if (scanf("%19s", input) == EOF) {
-                return;
+        if (scanf("%19s", input) == EOF) {
+            return;
+        }
+        
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+
+        // 'q' 입력 시 종료
+        if (is_game_quit(input)) {
+            return;
+        }
+
+        // 유효성 검사
+        if (!validate_input(input, number_digit)) {
+            invalid_input = true;
+            continue;
+        }
+
+        // 금지 숫자 검사
+        if (rule == 3) {
+            valid = 1;
+
+            for (int i = 0; i < number_digit; i++) {
+                if (input[i] - '0' == ban_number) {
+                    valid = 0;
+                    break;
+                }
             }
-            
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF);
 
-            if (is_game_quit(input)) {
-                return;
-            }
-
-            if (!validate_input(input, number_digit)) {
+            if (valid == 0) {
+                printf("금지된 숫자가 포함되어 있습니다.\n");
+                invalid_input = true;
                 continue;
             }
-
-            if (rule == 3) {
-                valid = 1;
-
-                for (int i = 0; i < number_digit; i++) {
-                    if (input[i] - '0' == ban_number) {
-                        valid = 0;
-                        break;
-                    }
-                }
-
-                if (valid == 0) {
-                    printf("금지된 숫자가 포함되어 있습니다.\n");
-                    continue;
-                }
-            }
-
-            if (rule == 4) {
-                if (input[fix_position] - '0' != fix_number) {
-                    printf("고정된 위치의 숫자가 올바르지 않습니다.\n");
-                    continue;
-                }
-            }
-
-            if (rule == 5) {
-                sum = 0;
-
-                for (int i = 0; i < number_digit; i++) {
-                    sum += input[i] - '0';
-                }
-
-                if (sum < lower_sum || sum > upper_sum) {
-                    printf("숫자의 합이 지정된 범위를 벗어났습니다.\n");
-                    continue;
-                }
-            }
-
-            if (rule == 6) {
-                valid = 1;
-
-                for (int i = 0; i < number_digit - 1; i++) {
-                    if (input[i] >= input[i + 1]) {
-                        valid = 0;
-                        break;
-                    }
-                }
-
-                if (valid == 0) {
-                    printf("숫자를 오름차순으로 입력해야 합니다.\n");
-                    continue;
-                }
-            }
-
-            if (rule == 7) {
-                valid = 1;
-
-                for (int i = 0; i < number_digit - 1; i++) {
-                    if (input[i] <= input[i + 1]) {
-                        valid = 0;
-                        break;
-                    }
-                }
-
-                if (valid == 0) {
-                    printf("숫자를 내림차순으로 입력해야 합니다.\n");
-                    continue;
-                }
-            }
-
-            break;
         }
+        // 고정 위치 검사
+        else if (rule == 4) {
+            if (input[fix_position] - '0' != fix_number) {
+                printf("고정된 위치의 숫자가 올바르지 않습니다.\n");
+                invalid_input = true;
+                continue;
+            }
+        }
+        // 합계 제한 검사
+        else if (rule == 5) {
+            sum = 0;
+
+            for (int i = 0; i < number_digit; i++) {
+                sum += input[i] - '0';
+            }
+
+            if (sum < lower_sum || sum > upper_sum) {
+                printf("숫자의 합이 지정된 범위를 벗어났습니다.\n");
+                invalid_input = true;
+                continue;
+            }
+        }
+        // 오름차순 검사
+        if (rule == 6) {
+            valid = 1;
+
+            for (int i = 0; i < number_digit - 1; i++) {
+                if (input[i] >= input[i + 1]) {
+                    valid = 0;
+                    break;
+                }
+            }
+
+            if (valid == 0) {
+                printf("숫자를 오름차순으로 입력해야 합니다.\n");
+                invalid_input = true;
+                continue;
+            }
+        }
+        // 내림차순 검사
+        if (rule == 7) {
+            valid = 1;
+
+            for (int i = 0; i < number_digit - 1; i++) {
+                if (input[i] <= input[i + 1]) {
+                    valid = 0;
+                    break;
+                }
+            }
+
+            if (valid == 0) {
+                printf("숫자를 내림차순으로 입력해야 합니다.\n");
+                invalid_input = true;
+                continue;
+            }
+        }
+
+        // 유효한 입력
+        invalid_input = false;
+
 
         guess = atoi(input);
 
         correct = judge(answer, guess, &strike, &ball, false);
 
+
+        // 문자열에 저장
+        sprintf(turn_log[turn], "[%d턴] %d ", turn, guess);
+        char* p = turn_log[turn] + strlen(turn_log[turn]);
+        
+        // 볼 봉인
         if (rule == 1) {
-            printf("%dS ?B\n", strike);
+            sprintf(p, STRIKE_COL "%dS " BALL_COL "?B" RESET, strike);
         }
+        // 스트라이크 봉인
         else if (rule == 2) {
-            printf("?S %dB\n", ball);
+            sprintf(p, STRIKE_COL "?S " BALL_COL "%dB" RESET, ball);
         }
+        // 스트라이크, 볼 합
         else if (rule == 8) {
-            printf("%d개 일치\n", strike + ball);
+            // 합이 0이면 빨간색 0
+            if (strike + ball == 0) {
+                sprintf(p, STRIKE_COL "S" RESET " + " BALL_COL "B" RESET " = " OUT_COL "0" RESET);
+            }
+            else {
+                sprintf(p, STRIKE_COL "S" RESET " + " BALL_COL "B" RESET " = %d" RESET, strike + ball);
+            }
+            
         }
+        // 아웃
         else if (strike == 0 && ball == 0) {
-            printf("OUT\n");
+            sprintf(p, OUT_COL "OUT" RESET);
         }
+        // 스트라이크, 볼
         else {
-            printf("%dS %dB\n", strike, ball);
+            sprintf(p, STRIKE_COL "%dS " BALL_COL "%dB" RESET, strike, ball);
         }
 
         // 성공
@@ -232,6 +321,11 @@ void mystery_mode(void) {
 }
 
 void mystery_info(void) {
+
+    // 화면 클리어
+    system("cls");
+
+
     printf("\n===== 미스터리 모드 설명 =====\n");
     printf("매 턴마다 무작위 제한 규칙이 적용되는 숫자야구입니다.\n");
 
@@ -259,7 +353,7 @@ void mystery_info(void) {
     // Enter 입력
     printf("[Enter] 메뉴로 돌아가기\n");
     while (getchar() != '\n');
-    
+
 }
 
 void mystery_rule_setting(void) {
@@ -267,6 +361,10 @@ void mystery_rule_setting(void) {
     int count;
 
     while (1) {
+
+        // 화면 클리어
+        system("cls");
+
         printf("\n===== 제한 규칙 설정 =====\n");
         printf("1. 볼 봉인 [%s]\n", rule_enabled[1] ? "ON" : "OFF");
         printf("2. 스트라이크 봉인 [%s]\n", rule_enabled[2] ? "ON" : "OFF");
@@ -320,6 +418,10 @@ void mystery_menu(void) {
     int choice;
 
     while (1) {
+
+        // 화면 클리어
+        system("cls");
+
         printf("\n===== 미스터리 모드 =====\n");
         printf("1. 플레이\n");
         printf("2. 제한 규칙 설정\n");
