@@ -30,10 +30,14 @@ int show_history() {
 
     FILE* fp = fopen("game_history.txt", "r");
     if (fp == NULL) {
-        printf("game_history.txt fopen fail in show_history.txt\n");
+        printf(GRAY "------------------------------\n" RESET);
+        printf("저장된 게임 기록이 없거나 기록 파일을 열 수 없습니다.\n");
+        printf(GRAY "------------------------------\n" RESET);
+
         // Enter 입력
         printf("[Enter] 메뉴로 돌아가기\n");
-        while (getchar() != '\n');
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF);
         return 1;
     }
     
@@ -51,6 +55,12 @@ int show_history() {
         printf("기록이 없습니다\n");
         printf(GRAY "------------------------------\n" RESET);
         fclose(fp);
+
+        // Enter 입력
+        printf("[Enter] 메뉴로 돌아가기\n");
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF);
+
         return 0;
     }
     else if (line_count < 10) {
@@ -111,13 +121,26 @@ int show_history() {
 void print_history(char* data) {
 
 
+    
     long long l_time;
     int playmod, number, result, turn, time_sec;
-    sscanf(data, "%lld %d %d %d %d %d\n",
-        &l_time, &playmod, &number, &result, &turn, &time_sec);
-    
+
+    // 전적 데이터 형식 검사
+    if (sscanf(data, "%lld %d %d %d %d %d",
+        &l_time, &playmod, &number, &result, &turn, &time_sec) != 6) {
+        printf(RED "잘못된 게임 기록입니다.\n" RESET);
+        return;
+    }
+
     time_t t = (time_t)l_time;
     struct tm* tm_end = localtime(&t);
+
+    // 날짜 변환 실패 처리
+    if (tm_end == NULL) {
+        printf(RED "잘못된 날짜 정보입니다.\n" RESET);
+        return;
+    }
+
 
     // 날짜와 시간
     printf("%d/%d/%d ", tm_end->tm_year - 100, tm_end->tm_mon + 1, tm_end->tm_mday);
