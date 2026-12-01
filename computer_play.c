@@ -150,11 +150,13 @@ void computer_play_mode(void) {
     }
 
     time_t start_time = time(NULL);   // 게임 시작 시각 기록
+
+    int remain_cnt = total_cnt;
     
     // 3. 턴제 공방 루프 ( 플레이어 턴 -> 컴퓨터 턴 )
     turn = 1;
-    strcpy(input, "123");         // 초기 더미값 (첫 화면 에러 메시지 방지)
-    char log_list[256][128];        // 매 턴 진행 기록 저장 배열
+    strcpy(input, "123");         // 첫 화면 에러 메시지 방지하기 위해 더미값
+    char log_list[256][128];      // 매 턴 진행 기록 저장 배열
 
     while (1) {
         // 화면 클리어 및 상단 UI 출력
@@ -170,10 +172,7 @@ void computer_play_mode(void) {
       
         // 디버그 모드일 시 양쪽 정답 및 남은 후보 수 표시
         if (debug == true) {
-            int remain_cnt = 0;
-            for (int i = 0; i < total_cnt; i++) {
-                if (possible[i]) remain_cnt++;
-            }
+            
             printf(GRAY "[디버그] 내 정답: %d / 컴퓨터 정답: %d (남은 후보: %d개)\n" RESET,
                    my_answer, com_answer, remain_cnt);
         }
@@ -223,6 +222,39 @@ void computer_play_mode(void) {
             result_screen(2, my_answer, true, turn, time_sec);
             return;
         }
+
+        // [2] 컴퓨터 턴: 살아남은 후보 중 난이도(max_pick) 범위 내에서 무작위 1개 선택
+        int limit = (remain_cnt < max_pick) ? remain_cnt : max_pick;    // 남은 후보가 max_pick보다 작으면 남은 후보 수만큼을 limit로 설정
+        int target = rand() % limit;        // 0부터 limit-1까지의 난수 생성, target번째 살아남은 후보를 선택
+        int cnt = 0;
+        int com_guess = 0;
+
+        for (int i = 0; i < total_cnt; i++) {
+            if (possible[i]) {
+                if (cnt == target) {
+                    com_guess = com_list[i];
+                    break;
+                }
+                cnt++;
+            }
+        }
+
+        // 컴퓨터 판정
+        int com_s = 0, com_b = 0;
+        bool com_win = judge(com_answer, com_guess, &com_s, &com_b, false); //print_judge는 false로 설정해서 판정 결과 화면 출력 X
+
+        // 컴퓨터가 먼저 정답을 맞힌 경우, 플레이어 패배
+        if (com_win) {
+            // 게임 종료 처리
+            time_t end_time = time(NULL);
+            int time_sec = (int)difftime(end_time, start_time);
+            save_history(end_time, 2, my_answer, false, turn, time_sec);
+            result_screen(2, my_answer, false, turn, time_sec);
+            return;
+        }
+
+       
+
 
         turn++;
     
