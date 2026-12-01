@@ -191,7 +191,7 @@ void computer_play_mode(void) {
 
         // [1] 플레이어 턴 입력
         printf("[%d턴] 숫자: ", turn);
-        if (scanf("%s", input) != 1) {
+        if (scanf("%19s", input) != 1) {
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF);
             continue;
@@ -263,7 +263,7 @@ void computer_play_mode(void) {
             sprintf(log_list[turn - 1], "[%d턴] 나: %d (%s) | 컴퓨터: %d (%s)",
                     turn, my_guess, my_res, com_guess, com_res);
         }
-        
+
         turn++;
     
 
