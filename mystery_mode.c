@@ -417,6 +417,10 @@ void mystery_rule_setting(void) {
 void mystery_menu(void) {
     int choice;
 
+    // 화면 아래에 메시지를 출력
+    int printno = 0;
+
+
     while (1) {
 
         // 화면 클리어
@@ -434,10 +438,17 @@ void mystery_menu(void) {
             "    3. 모드 설명\n"
             "\n"
             "----------------------------------------\n"
-            "메뉴 선택: "
         );
 
+        // 메시지 출력
+        if (printno == 1) printf("잘못된 입력입니다.\n");
+        else if (printno == 2) printf("잘못된 메뉴 번호입니다.\n");
+        // 초기화
+        printno = 0;
+        
+
         // 입력받기
+        printf("메뉴 선택: ");
         if (scanf("%d", &choice) != 1) {
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF);
@@ -446,7 +457,7 @@ void mystery_menu(void) {
                 return;
             }
 
-            printf("잘못된 입력입니다.\n");
+            printno = 1;
             continue;
         }
 
@@ -466,7 +477,7 @@ void mystery_menu(void) {
             return;
         }
         else {
-            printf("잘못된 메뉴 번호입니다.\n");
+            printno = 2;
         }
     }
 }
