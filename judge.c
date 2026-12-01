@@ -76,17 +76,28 @@ bool judge(int answer, int guess, int* strike, int* ball, bool print_judge) {
     if (strike != NULL) *strike = s_cnt;
     if (ball != NULL) *ball = b_cnt;
 
+    
     if (print_judge) {
         if (s_cnt == 0 && b_cnt == 0) {
             printf(RED "OUT\n" RESET);
+            sound_out();
         }
         else {
             printf(STRIKE_COL "%dS " RESET, s_cnt);
             printf(BALL_COL "%dB " RESET, b_cnt);
             putchar('\n');
+
+            // 스트라이크 효과음
+            if (s_cnt > 0) {
+                sound_strike();
+            }
+
+            // 볼 효과음
+            if (b_cnt > 0) {
+                sound_ball();
+            }
         }
     }
-
     return (s_cnt == number_digit);
 }
 

@@ -25,9 +25,6 @@ int main() {
 	// 한글 깨짐 제거
 	SetConsoleOutputCP(CP_UTF8);
 
-	// 사운드 재생 테스트
-	play_sound(800, 150);
-
 	menu();
 
 	return 0;
