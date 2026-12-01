@@ -41,8 +41,8 @@ void turn_limit_mode(void) {
     // 시작 시간
     time_t start_time = time(NULL);
 
-    // 입력값 배열 - 초기값 123 필요함 (처음 들어왔을 때 에러 메시지 나오지 않게)
-    char input[100] = "123";
+    // 입력값 배열
+    char input[100] = "";
 
     // 게임 진행 상황 담는 배열
     char arr[10][64];
@@ -80,17 +80,19 @@ void turn_limit_mode(void) {
             "----------------------------------------\n"
         );
 
-        // 직전 입력에 대한 에러 메시지 출력
-        validate_input(input, number_digit);
+        // 이전 입력이 존재할 경우에만 에러 메시지 출력
+        if (input[0] != '\0') {
+                validate_input(input, number_digit);
+        }
 
         // 입력받기
         printf("[%d턴] 숫자: ", turn);
-        if (scanf("%s", input) != 1) {
+        if (scanf("%99s", input) != 1) {
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF);
         }
         int ch;
-        while ((ch = getchar() != '\n') && ch != EOF);
+        while ((ch = getchar()) != '\n' && ch != EOF);
 
         // 'q' 입력 시 게임 종료
         if (is_game_quit(input)) {
@@ -114,6 +116,11 @@ void turn_limit_mode(void) {
         // 문자열에 저장
         sprintf(arr[turn - 1], "[%d턴] %d ", turn, guess);
         judge_string(arr[turn - 1] + strlen(arr[turn - 1]), answer, guess);
+        
+        // 최대 턴에 도달하면 게임 종료
+        if(turn >= MAX_TURNS){
+            break;
+        }
 
         // 다음 턴
         turn++;
