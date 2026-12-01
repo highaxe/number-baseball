@@ -7,6 +7,7 @@ void turn_limit_mode(void);
 void game_option(void);
 int show_history();
 void mystery_menu();
+void sound_menu(void);
 
 // 글자 색깔
 #ifndef TITLE_COL
@@ -45,6 +46,7 @@ void menu(){
         
         // 7번이나 "exit" 입력 시 종료
         if(strcmp(input, "7") == 0 || strcmp(input, "exit") == 0){
+            sound_menu();
             printf("프로그램을 종료합니다\n");
             break;
         }
@@ -53,18 +55,25 @@ void menu(){
         int ch;
         while ((ch = getchar()) != '\n' && ch != EOF);
         
+        
         // 번호에 따른 함수 호출
         if(strcmp(input, "1") == 0){
+            sound_menu();
             single_play_mode();
         } else if(strcmp(input, "2") == 0){
+            sound_menu();
             // 컴퓨터 대전 모드
         } else if(strcmp(input, "3") == 0){
+            sound_menu();
             turn_limit_mode();
         } else if(strcmp(input, "4") == 0){
+            sound_menu();
             mystery_menu();
         } else if(strcmp(input, "5") == 0){
+            sound_menu();
             show_history();
         } else if(strcmp(input, "6") == 0){
+            sound_menu();
             game_option();
         } else{
             printf("잘못된 입력입니다. 올바른 메뉴 번호를 입력해주세요.\n");
