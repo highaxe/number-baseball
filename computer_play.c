@@ -190,7 +190,42 @@ void computer_play_mode(void) {
 
         validate_input(input, number_digit);        // 직전 턴 입력 오류 있으면 오류 메시지 출력
 
-        
+        // [1] 플레이어 턴 입력
+        printf("[%d턴] 숫자: ", turn);
+        if (scanf("%s", input) != 1) {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            continue;
+        }
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF);
+
+        // 중도 포기 검사
+        if (is_game_quit(input)) {
+            return;
+        }
+
+        // 유효성 검사 (실패 시 턴 증가 없이 다시 입력)
+        if (!validate_input(input, number_digit)) {
+            continue;
+        }
+
+        // 플레이어 판정
+        int my_guess = atoi(input);
+        bool my_win = judge(my_answer, my_guess, NULL, NULL, false);
+
+        // 플레이어가 먼저 정답을 맞힌 경우, 플레이어 승리
+        if (my_win) {
+            // 게임 종료 처리
+            time_t end_time = time(NULL);
+            int time_sec = (int)difftime(end_time, start_time);
+            save_history(end_time, 2, my_answer, true, turn, time_sec);
+            result_screen(2, my_answer, true, turn, time_sec);
+            return;
+        }
+
+        turn++;
+    
 
 
 
