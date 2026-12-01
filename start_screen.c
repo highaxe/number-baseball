@@ -16,8 +16,11 @@ void mystery_menu();
     #define RESET "\033[0m"
 #endif
 
-void menu(){
-    char input[20];
+void menu() {
+
+
+    // 화면 아래에 메시지를 출력
+    int printno = 0;
 
     while(1){
 
@@ -30,44 +33,62 @@ void menu(){
             "\n"
             "             [" TITLE_COL "숫자야구 게임" RESET "]\n"
             "\n"
+            "    0. 종료\n"
             "    1. 싱글 플레이\n"
             "    2. 컴퓨터 대전\n"
             "    3. 턴 제한 모드\n"
             "    4. 미스터리 모드\n"
             "    5. 전적 조회\n"
             "    6. 옵션\n"
-            "    7. 종료\n"
             "\n"
             "----------------------------------------\n"
-            "메뉴 선택: "
         );
-        if(scanf("%s", input)!=1)continue;
+
+        // 메시지 출력
+        if (printno == 1) printf("잘못된 입력입니다.\n");
+        printno = 0;
+
+        // 입력받기
+        printf("메뉴 선택: ");
+        int input;
+
+        // 입력 실패
+        if (scanf("%d", &input) != 1) {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+            
+            printno = 1;
+            continue;
+        }
+
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
         
-        // 7번이나 "exit" 입력 시 종료
-        if(strcmp(input, "7") == 0 || strcmp(input, "exit") == 0){
+        // 실행
+        if (input == 0) {
             printf("프로그램을 종료합니다\n");
             break;
         }
-
-        // \n 제거
-        char ch;
-        while ((ch = getchar() != '\n') && ch != EOF);
-        
-        // 번호에 따른 함수 호출
-        if(strcmp(input, "1") == 0){
+        if (input == 1) {
             single_play_mode();
-        } else if(strcmp(input, "2") == 0){
+        }
+        else if (input == 2) {
             // 컴퓨터 대전 모드
-        } else if(strcmp(input, "3") == 0){
+        }
+        else if (input == 3) {
             turn_limit_mode();
-        } else if(strcmp(input, "4") == 0){
+        }
+        else if (input == 4) {
             mystery_menu();
-        } else if(strcmp(input, "5") == 0){
+        }
+        else if (input == 5) {
             show_history();
-        } else if(strcmp(input, "6") == 0){
+        }
+        else if (input == 6) {
             game_option();
-        } else{
-            printf("잘못된 입력입니다. 올바른 메뉴 번호를 입력해주세요.\n");
+        }
+        else {
+            printno = 1;
         }
     }
 }
