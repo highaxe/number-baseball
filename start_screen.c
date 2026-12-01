@@ -6,6 +6,7 @@ void single_play_mode(void);
 void turn_limit_mode(void);
 void game_option(void);
 int show_history();
+void computer_play_mode(void);
 
 // 글자 색깔
 #ifndef TITLE_COL
@@ -57,6 +58,7 @@ void menu(){
             single_play_mode();
         } else if(strcmp(input, "2") == 0){
             //컴퓨터대전
+            computer_play_mode();
         } else if(strcmp(input, "3") == 0){
             turn_limit_mode();
         } else if(strcmp(input, "4") == 0){

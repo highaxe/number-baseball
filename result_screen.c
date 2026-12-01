@@ -1,5 +1,6 @@
 #include <stdio.h>
 
+
 // 글자 색깔
 #ifndef YELLOW
     #define YELLOW "\x1b[38;2;250;250;70m"
@@ -57,11 +58,8 @@
 
 */
 int result_screen(int playmod, int number, bool result, int turn, int time_sec) {
-
-
-    // 화면 클리어
+ // 화면 클리어
     system("cls");
-
 
     printf(GRAY "------------------------------\n" RESET);
     
