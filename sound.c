@@ -1,8 +1,14 @@
 #include <windows.h>
+#include <stdbool.h>
+
+// 사운드 활성화 여부
+bool sound_enabled = true;
 
 // 기본 효과음 재생 함수
 void play_sound(int frequency, int duration) {
-    Beep(frequency, duration);
+    if (sound_enabled) {
+        Beep(frequency, duration);
+    }
 }
 
 // 스트라이크 효과음
