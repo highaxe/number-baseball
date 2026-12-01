@@ -16,15 +16,7 @@ void game_option(void) {
     int digit;
 
     // 화면 아래에 메시지를 출력
-    /* printno
-    0 - 오류 없음
-    아래 순서별로 1 ~ 4
-    */
     int printno = 0;
-    char* wrong_input = "잘못된 입력입니다.\n";
-    char* digit_change = "자릿수가 변경되었습니다.\n";
-    char* digit_limit = "3 또는 4만 선택할 수 있습니다.\n";
-    char* wrong_number = "잘못된 메뉴 번호입니다.\n";
 
     while (1) {
 
@@ -47,10 +39,10 @@ void game_option(void) {
         );
 
         // 메시지 출력
-        if (printno == 1) printf("%s", wrong_input);
-        else if (printno == 2) printf("%s", digit_change);
-        else if (printno == 3) printf("%s", digit_limit);
-        else if (printno == 4) printf("%s", wrong_number);
+        if (printno == 1) printf("잘못된 입력입니다.\n");
+        else if (printno == 2) printf("자릿수가 변경되었습니다.\n");
+        else if (printno == 3) printf("3 또는 4만 선택할 수 있습니다.\n");
+        else if (printno == 4) printf("잘못된 메뉴 번호입니다.\n");
 
         // 초기화
         printno = 0;
