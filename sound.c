@@ -33,3 +33,8 @@ void sound_lose(void) {
     play_sound(400, 150);
     play_sound(200, 250);
 }
+
+// 메뉴 선택 효과음
+void sound_menu(void) {
+    play_sound(600, 100);
+}
