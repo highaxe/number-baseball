@@ -61,6 +61,7 @@ void computer_play_mode(void) {
     // 1. 난이도 설정
     int level = 0; // 난이도 설정(1~2)
     int max_pick = 20; // 난이도에 따라 컴퓨터 후보 추출 개수 설정(쉬움은 20개, 어려움은 50개)
+    int filter_rate = 60; // 난이도에 따라 후보 소거 확률 설정(쉬움은 60%, 어려움은 80%)
     bool wrong_level = false; // 난이도 입력 오류 여부
     
     while(1){
@@ -98,9 +99,11 @@ void computer_play_mode(void) {
             return; // 메인 메뉴 복귀
         } else if (level == 1) {
             max_pick = 20;      //한 턴에 20개 후보 추론
+            filter_rate = 60;   //쉬움 난이도의 후보 소거 확률
             break;
         } else if (level == 2) {
             max_pick = 50;      //한 턴에 50개 후보 추론
+            filter_rate = 80;   //어려움 난이도의 후보 소거 확률
             break;
         } else {
             wrong_level = true; // 0,1,2 외의 입력하면 다시 입력하도록
@@ -260,9 +263,11 @@ void computer_play_mode(void) {
                 judge(com_list[i], com_guess, &temp_s, &temp_b, false); // 가상 정답(com_list[i])과 컴퓨터 추측값(com_guess)으로 판정 수행
 
                 if (temp_s != com_s || temp_b != com_b) {
-                    possible[i] = false;                // 후보군 소거
-                    remain_cnt--;                       // 후보군 소거 시 남은 후보 수 감소
+                    if (rand() % 100 < filter_rate) {     // 설정된 소거 확률에 따라 후보 제거
+                        possible[i] = false;                // 후보군 소거
+                        remain_cnt--;                       // 후보군 소거 시 남은 후보 수 감소
                 }
+            }
             }
         }
 
@@ -279,16 +284,6 @@ void computer_play_mode(void) {
         }
 
         turn++;
-    
-
-
-
-
-
-
-
-
-
 
     };
 
