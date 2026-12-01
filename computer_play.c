@@ -106,6 +106,8 @@ void computer_play_mode(void) {
     }  
     
     // 2. 정답 생성 및 후보 배열 초기화
+
+    // 게임 변수 초기화
     int my_answer = 0;                 //내가 맞출 정답 숫자(정수형)
     int com_answer = 0;                //컴퓨터 정답 숫자(정수형)
     int turn = 0;                   //게임 턴 수
@@ -114,6 +116,37 @@ void computer_play_mode(void) {
     generate_answer(number_digit, &my_answer); //내가 맞출 정답 난수 생성
     generate_answer(number_digit, &com_answer); // 컴퓨터가 맞출 정답 난수 생성
     
+    //컴퓨터 후보 배열 생성
+    int com_list[3024];     //컴퓨터 후보 배열(최대 4자리 수 기준)
+    bool possible[3024];    //컴퓨터 후보 생존 여부 배열
+    int total_cnt = 0;      // 전체 후보 개수
+
+    int start_num = (number_digit == 3) ? 123 : 1234;       // 후보 배열 시작 숫자, 자릿 수 3이면 123, 4이면 1234
+    int end_num = (number_digit == 3) ? 987 : 9876;         // 후보 배열 끝 숫자, 자릿 수 3이면 987, 4이면 9876
+
+    for (int num = start_num; num <= end_num; num++) {          // 시작 숫자부터 끝 숫자까지 반복
+        int temp = num;                                       
+        int used[10] = {0};                                     // 0~9까지 숫자 사용 여부를 저장할 배열, 초기값은 모두 0
+
+        bool valid_check = true;
+
+        for (int i = 0; i < number_digit; i++) {
+            int d = temp % 10;            // 예를 들어 temp가 123이면 d는 3, 2, 1 순으로 나옴 
+            if (d == 0 || used[d] == 1) { // 0 포함 또는 중복 숫자 제외
+                valid_check = false;
+                break;
+            }
+            used[d] = 1;        // 해당 숫자를 사용했음 표시
+            temp /= 10;
+        }
+
+        if (valid_check) {
+            com_list[total_cnt] = num;      // 합격한 숫자를 후보 배열에 저장
+            possible[total_cnt] = true;     // total_cnt번째 후보는 살아있다고 표시
+            total_cnt++;
+        }
+    }
+
     time_t start_time = time(NULL);   // 게임 시작 시각 기록
     
     
