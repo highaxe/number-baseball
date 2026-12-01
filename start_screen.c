@@ -6,7 +6,7 @@ void single_play_mode(void);
 void turn_limit_mode(void);
 void game_option(void);
 int show_history();
-void mystery_mode();
+void mystery_menu();
 
 // 글자 색깔
 #ifndef TITLE_COL
@@ -61,7 +61,7 @@ void menu(){
         } else if(strcmp(input, "3") == 0){
             turn_limit_mode();
         } else if(strcmp(input, "4") == 0){
-            mystery_mode();
+            mystery_menu();
         } else if(strcmp(input, "5") == 0){
             show_history();
         } else if(strcmp(input, "6") == 0){
