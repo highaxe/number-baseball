@@ -114,6 +114,11 @@ void turn_limit_mode(void) {
         // 문자열에 저장
         sprintf(arr[turn - 1], "[%d턴] %d ", turn, guess);
         judge_string(arr[turn - 1] + strlen(arr[turn - 1]), answer, guess);
+        
+        // 최대 턴에 도달하면 게임 종료
+        if(turn >= MAX_TURNS){
+            break;
+        }
 
         // 다음 턴
         turn++;
