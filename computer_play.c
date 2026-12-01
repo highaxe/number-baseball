@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <time.h>
+#include <string.h>
 
 extern int number_digit;
 extern bool debug;
@@ -11,6 +12,7 @@ void generate_answer(int digit, int* answer);
 int is_game_quit(const char *input);
 int validate_input(const char *input, int digit_len);
 bool judge(int answer, int guess, int* strike, int* ball, bool print_judge);
+void judge_string(char* dest, int answer, int guess);
 int result_screen(int playmod, int number, bool result, int turn, int time_sec);
 int save_history(time_t end_time, int playmod, int number, bool result, int turn, int time_sec);
 
@@ -149,7 +151,46 @@ void computer_play_mode(void) {
 
     time_t start_time = time(NULL);   // 게임 시작 시각 기록
     
-    
+    // 3. 턴제 공방 루프 ( 플레이어 턴 -> 컴퓨터 턴 )
+    turn = 1;
+    strcpy(input, "123");         // 초기 더미값 (첫 화면 에러 메시지 방지)
+    char log_list[256][128];        // 매 턴 진행 기록 저장 배열
+
+    while (1) {
+        // 화면 클리어 및 상단 UI 출력
+        system("cls");
+        printf(
+            "----------------------------------------\n"
+            "             [" COM_TITLE_COL "컴퓨터 대전" RESET "]\n"
+            "\n"
+            "1~9 사이의 서로 다른 %d자리 숫자를 맞혀보세요\n"
+            "(중도 포기: q)\n"
+            "\n", number_digit
+        );
+      
+        // 디버그 모드일 시 양쪽 정답 및 남은 후보 수 표시
+        if (debug == true) {
+            int remain_cnt = 0;
+            for (int i = 0; i < total_cnt; i++) {
+                if (possible[i]) remain_cnt++;
+            }
+            printf(GRAY "[디버그] 내 정답: %d / 컴퓨터 정답: %d (남은 후보: %d개)\n" RESET,
+                   my_answer, com_answer, remain_cnt);
+        }
+
+        // 이전 턴 진행 기록 출력
+        for (int i = 0; i < 256 && i < turn - 1; i++) {
+            printf("%s\n", log_list[i]);
+        }
+
+        printf(
+            "\n"
+            "----------------------------------------\n"
+        );
+
+        validate_input(input, number_digit);        // 직전 턴 입력 오류 있으면 오류 메시지 출력
+
+        
 
 
 
@@ -159,5 +200,7 @@ void computer_play_mode(void) {
 
 
 
+
+    };
 
 }
