@@ -57,7 +57,7 @@ void mystery_mode(void) {
     int upper_sum;
     int sum;
     int valid;
-    char input[20];
+    char input[20] = "";
     bool correct;
 
     generate_answer(number_digit, &answer);
@@ -70,6 +70,9 @@ void mystery_mode(void) {
 
     // 유효하지 않은 입력일 시 규칙을 새로 정하지 않음
     bool invalid_input = false;
+
+    // 에러 메시지 화면 아래에 표시
+    int printno = 0;
 
     while (turn <= mystery_max_turn) {
 
@@ -167,6 +170,17 @@ void mystery_mode(void) {
             printf("[통합 판정] 스트라이크와 볼의 합만 공개됩니다.\n");
         }
 
+        // 에러 메시지 출력
+        if (printno == 1) printf("금지된 숫자가 포함되어 있습니다.\n");
+        else if (printno == 2) printf("고정된 위치의 숫자가 올바르지 않습니다.\n");
+        else if (printno == 3) printf("숫자의 합이 지정된 범위를 벗어났습니다.\n");
+        else if (printno == 4) printf("숫자를 오름차순으로 입력해야 합니다.\n");
+        else if (printno == 5) printf("숫자를 내림차순으로 입력해야 합니다.\n");
+        printno = 0;
+
+        if (input[0] != '\0') {
+            validate_input(input, number_digit);
+        }
 
         // 입력받기
         printf("입력: ");
@@ -201,7 +215,7 @@ void mystery_mode(void) {
             }
 
             if (valid == 0) {
-                printf("금지된 숫자가 포함되어 있습니다.\n");
+                printno = 1;
                 invalid_input = true;
                 continue;
             }
@@ -209,7 +223,7 @@ void mystery_mode(void) {
         // 고정 위치 검사
         else if (rule == 4) {
             if (input[fix_position] - '0' != fix_number) {
-                printf("고정된 위치의 숫자가 올바르지 않습니다.\n");
+                printno = 2;
                 invalid_input = true;
                 continue;
             }
@@ -223,7 +237,7 @@ void mystery_mode(void) {
             }
 
             if (sum < lower_sum || sum > upper_sum) {
-                printf("숫자의 합이 지정된 범위를 벗어났습니다.\n");
+                printno = 3;
                 invalid_input = true;
                 continue;
             }
@@ -240,7 +254,7 @@ void mystery_mode(void) {
             }
 
             if (valid == 0) {
-                printf("숫자를 오름차순으로 입력해야 합니다.\n");
+                printno = 4;
                 invalid_input = true;
                 continue;
             }
@@ -257,7 +271,7 @@ void mystery_mode(void) {
             }
 
             if (valid == 0) {
-                printf("숫자를 내림차순으로 입력해야 합니다.\n");
+                printno = 5;
                 invalid_input = true;
                 continue;
             }
