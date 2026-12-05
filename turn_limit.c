@@ -7,6 +7,14 @@
 
 #define MAX_TURNS 10
 
+int turn_limit_difficulty = 2;
+
+const char* turn_limit_names[4] = {
+    "쉬움", "보통", "어려움", "극한"
+};
+
+int turn_limit_turns[4] = {20, 10, 7, 5};
+
 // 다른 모듈 함수 변수 선언
 extern int number_digit;
 extern bool debug;
@@ -29,7 +37,7 @@ int save_history(time_t end_time, int playmod, int number, bool result, int turn
 
 
 
-void turn_limit_mode(void) {
+void turn_limit_play(void) {
 
     int answer = 0;
     int turn = 1;
@@ -135,4 +143,100 @@ void turn_limit_mode(void) {
 
     // 결과 화면
     result_screen(3, answer, correct, turn, time_sec);
+}
+
+void turn_limit_setting(void) {
+
+    int choice;
+
+    while (1) {
+
+        system("cls");
+
+        printf("----------------------------------------\n");
+        printf("             [" TURN_LIMIT_TITLE_COL "난이도 설정" RESET "]\n\n");
+
+        for (int i = 0; i < 4; i++) {
+            printf("%d. %s (%d턴)",
+                i + 1, turn_limit_names[i], turn_limit_turns[i]);
+
+            if (turn_limit_difficulty == i + 1) {
+                printf(" [현재 설정]");
+            }
+
+            printf("\n");
+        }
+
+        printf("0. 돌아가기\n\n");
+        printf("----------------------------------------\n");
+        printf("난이도 선택 : ");
+
+        int scan_result = scanf("%d", &choice);
+
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF);
+
+        if (scan_result == EOF) {
+            return;
+        }
+
+        if (scan_result != 1) {
+            continue;
+        }
+
+        if (choice == 0) {
+            return;
+        }
+
+        if (choice >= 1 && choice <= 4) {
+            turn_limit_difficulty = choice;
+        }
+    }
+}
+
+void turn_limit_mode(void) {
+
+    int choice;
+
+    while (1) {
+
+        system("cls");
+
+        printf("----------------------------------------\n");
+        printf("             [" TURN_LIMIT_TITLE_COL "턴 제한 모드" RESET "]\n\n");
+
+        printf("현재 난이도 : %s (%d턴)\n\n",
+            turn_limit_names[turn_limit_difficulty - 1],
+            turn_limit_turns[turn_limit_difficulty - 1]);
+
+        printf("1. 플레이\n");
+        printf("2. 난이도 설정\n");
+        printf("0. 메인 메뉴로 돌아가기\n\n");
+
+        printf("----------------------------------------\n");
+        printf("메뉴 선택 : ");
+
+        int scan_result = scanf("%d", &choice);
+
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF);
+
+        if (scan_result == EOF) {
+            return;
+        }
+
+        if (scan_result != 1) {
+            continue;
+        }
+
+        if (choice == 1) {
+            turn_limit_play();
+        }
+        else if (choice == 2) {
+            turn_limit_setting();
+        }
+        else if (choice == 0) {
+            return;
+        }
+    }
 }
