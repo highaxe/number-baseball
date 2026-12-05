@@ -112,31 +112,41 @@ void judge_string(char* dest, int answer, int guess) {
     judge(answer, guess, &s_count, &b_count, false);
 
     // 판정 결과를 문자열로 저장
-    if (s_count == 0 && b_count == 0) {
-        sprintf(dest, OUT_COL "OUT" RESET);
-    }
-    else {
-        char* p = dest;
-        sprintf(p, STRIKE_COL "S ");
+
+    // 스트라이크
+    char* p = dest;
+    sprintf(p, STRIKE_COL "S ");
+    p += strlen(p);
+    for (int i = 0; i < s_count; i++) {
+        sprintf(p, "%s", "●");
         p += strlen(p);
-        for (int i = 0; i < s_count; i++) {
-            sprintf(p, "%s", "●");
-            p += strlen(p);
-        }
-        for (int i = 0; i < number_digit - s_count; i++) {
-            sprintf(p, "%s", "○");
-            p += strlen(p);
-        }
-        sprintf(p, BALL_COL " B ");
-        p += strlen(p);
-        for (int i = 0; i < b_count; i++) {
-            sprintf(p, "%s", "●");
-            p += strlen(p);
-        }
-        for (int i = 0; i < number_digit - b_count; i++) {
-            sprintf(p, "%s", "○");
-            p += strlen(p);
-        }
-        sprintf(p, RESET);
     }
+    for (int i = 0; i < number_digit - s_count; i++) {
+        sprintf(p, "%s", "○");
+        p += strlen(p);
+    }
+    // 볼
+    sprintf(p, BALL_COL " B ");
+    p += strlen(p);
+    for (int i = 0; i < b_count; i++) {
+        sprintf(p, "%s", "●");
+        p += strlen(p);
+    }
+    for (int i = 0; i < number_digit - b_count; i++) {
+        sprintf(p, "%s", "○");
+        p += strlen(p);
+    }
+    // 아웃
+    sprintf(p, OUT_COL " O ");
+    p += strlen(p);
+    for (int i = 0; i < number_digit - (s_count + b_count); i++) {
+        sprintf(p, "%s", "●");
+        p += strlen(p);
+    }
+    for (int i = 0; i < s_count + b_count; i++) {
+        sprintf(p, "%s", "○");
+        p += strlen(p);
+    }
+    sprintf(p, RESET);
+
 }
