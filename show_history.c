@@ -44,10 +44,70 @@ int show_history() {
     // 화면 클리어
     system("cls");
     
-    // Get file's line count
+    // 전체 기록 수, 연승 및 자릿수별 최고 기록 계산
     char buffer[1000];
     int line_count = 0;
-    while (fgets(buffer, 1000, fp) != NULL) line_count++;
+    int current_streak = 0;
+    int best_streak = 0;
+    int min_turn_3 = 0;
+    int min_turn_4 = 0;
+    int min_time_3 = -1;
+    int min_time_4 = -1;
+
+    long long l_time;
+    int playmod, number, result, turn, time_sec;
+
+    while (fgets(buffer, 1000, fp) != NULL)
+    {
+        line_count++;
+
+        if (sscanf(buffer, "%lld %d %d %d %d %d",
+                   &l_time, &playmod, &number, &result,
+                   &turn, &time_sec) != 6)
+        {
+            continue;
+        }
+
+        if (result == 1)
+        {
+            current_streak++;
+
+            if (current_streak > best_streak)
+            {
+                best_streak = current_streak;
+            }
+
+            // 자릿수별 최소 턴 및 최단 시간 기록
+            if (number >= 100 && number < 1000)
+            {
+                if (min_turn_3 == 0 || turn < min_turn_3)
+                {
+                    min_turn_3 = turn;
+                }
+                if (min_time_3 == -1 || time_sec < min_time_3)
+                {
+                    min_time_3 = time_sec;
+                }
+            }
+            else if (number >= 1000 && number < 10000)
+            {
+                if (min_turn_4 == 0 || turn < min_turn_4)
+                {
+                    min_turn_4 = turn;
+                }
+
+                if (min_time_4 == -1 || time_sec < min_time_4)
+                {
+                    min_time_4 = time_sec;
+                }
+            }
+        }
+        else if (result == 0)
+        {
+            current_streak = 0;
+        }
+    }
+
     rewind(fp);
 
     char data[10][1000];
@@ -65,14 +125,70 @@ int show_history() {
 
         return 0;
     }
-    else if (line_count < 10) {
+
+    printf("[연승 기록]\n");
+    printf(GRAY "------------------------------\n" RESET);
+    printf("현재 연승 : " BLUE "%d회" RESET, current_streak);
+    printf(" / 최고 연승 : " YELLOW "%d회\n" RESET, best_streak);
+    printf(GRAY "------------------------------\n" RESET);
+
+    printf("\n[자릿수별 최고 기록]\n");
+    printf(GRAY "------------------------------\n" RESET);
+
+    printf("3자리 | 최소 턴 : ");
+    if (min_turn_3 == 0) {
+        printf("기록 없음");
+    }
+    else {
+        printf(YELLOW "%d턴" RESET, min_turn_3);
+    }
+    printf(" / 최단 시간 : ");
+    if (min_time_3 == -1) {
+        printf("기록 없음\n");
+    }
+    else
+    {
+        printf(YELLOW);
+        if (min_time_3 >= 3600)
+            printf("%d:", min_time_3 / 3600);
+        printf("%d:%02d\n" RESET,
+               (min_time_3 % 3600) / 60, min_time_3 % 60);
+    }
+
+    printf("4자리 | 최소 턴 : ");
+    if (min_turn_4 == 0)
+    {
+        printf("기록 없음");
+    }
+    else
+    {
+        printf(YELLOW "%d턴" RESET, min_turn_4);
+    }
+
+    printf(" / 최단 시간 : ");
+    if (min_time_4 == -1)
+    {
+        printf("기록 없음\n");
+    }
+    else
+    {
+        printf(YELLOW);
+        if (min_time_4 >= 3600)
+            printf("%d:", min_time_4 / 3600);
+        printf("%d:%02d\n" RESET,
+               (min_time_4 % 3600) / 60, min_time_4 % 60);
+    }
+
+    printf(GRAY "------------------------------\n" RESET);
+
+    if (line_count < 10) {
         
         // Read from file
         for (int i = 0; i < line_count; i++) {
             fgets(data[i], 1000, fp);
         }
         // Print from latest
-        printf("최근 %d개 게임\n", line_count);
+        printf("\n[최근 %d개 게임]\n", line_count);
         printf(GRAY "------------------------------\n" RESET);
         for (int i = line_count - 1; i >= 0; i--) {
             print_history(data[i]);
@@ -90,7 +206,7 @@ int show_history() {
             fgets(data[i], 1000, fp);
         }
         // Print from latest
-        printf("\n\n[최근 10개 게임]\n");
+        printf("\n[최근 10개 게임]\n");
         printf(GRAY "------------------------------\n" RESET);
         for (int i = 9; i >= 0; i--) {
             print_history(data[i]);
