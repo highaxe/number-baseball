@@ -54,7 +54,7 @@ void turn_limit_play(void) {
     char input[100] = "";
 
     // 게임 진행 상황 담는 배열
-    char turn_log[20][64];
+    char turn_log[21][256];
 
     // 턴
     while (turn <= max_turns) {

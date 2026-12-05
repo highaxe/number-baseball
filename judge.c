@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdbool.h>
+#include <string.h>
 
 // 글자 색깔
 #ifndef RED
@@ -115,7 +116,27 @@ void judge_string(char* dest, int answer, int guess) {
         sprintf(dest, RED "OUT" RESET);
     }
     else {
-        sprintf(dest, STRIKE_COL "%dS " RESET BALL_COL "%dB " RESET,
-                s_count, b_count);
+        char* p = dest;
+        sprintf(p, STRIKE_COL "S ");
+        p += strlen(p);
+        for (int i = 0; i < s_count; i++) {
+            sprintf(p, "%s", "●");
+            p += strlen(p);
+        }
+        for (int i = 0; i < number_digit - s_count; i++) {
+            sprintf(p, "%s", "○");
+            p += strlen(p);
+        }
+        sprintf(p, BALL_COL " B ");
+        p += strlen(p);
+        for (int i = 0; i < b_count; i++) {
+            sprintf(p, "%s", "●");
+            p += strlen(p);
+        }
+        for (int i = 0; i < number_digit - b_count; i++) {
+            sprintf(p, "%s", "○");
+            p += strlen(p);
+        }
+        sprintf(p, RESET);
     }
 }
