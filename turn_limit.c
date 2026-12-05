@@ -171,11 +171,12 @@ void turn_limit_setting(void) {
         system("cls");
 
         printf("----------------------------------------\n");
-        printf("             [" TURN_LIMIT_TITLE_COL "난이도 설정" RESET "]\n\n");
-
+        printf("             [" TURN_LIMIT_TITLE_COL "난이도 설정" RESET "]\n");
+        printf("\n");
+        printf("    0. 돌아가기\n");
         for (int i = 0; i < 4; i++) {
-            printf("%d. %s (%d턴)",
-                i + 1, turn_limit_names[i], turn_limit_turns[i]);
+            printf("    %d. [%d턴] %s",
+                i + 1, turn_limit_turns[i], turn_limit_names[i]);
 
             if (turn_limit_difficulty == i + 1) {
                 printf(" [현재 설정]");
@@ -183,10 +184,9 @@ void turn_limit_setting(void) {
 
             printf("\n");
         }
-
-        printf("0. 돌아가기\n\n");
+        printf("\n");
         printf("----------------------------------------\n");
-        printf("난이도 선택 : ");
+        printf("난이도 선택: ");
 
         int scan_result = scanf("%d", &choice);
 
@@ -222,16 +222,16 @@ void turn_limit_mode(void) {
         printf("----------------------------------------\n");
         printf("             [" TURN_LIMIT_TITLE_COL "턴 제한 모드" RESET "]\n\n");
 
-        printf("현재 난이도 : %s (%d턴)\n\n",
+        printf("    현재 난이도 : %s [%d턴]\n\n",
             turn_limit_names[turn_limit_difficulty - 1],
             turn_limit_turns[turn_limit_difficulty - 1]);
 
-        printf("1. 플레이\n");
-        printf("2. 난이도 설정\n");
-        printf("0. 메인 메뉴로 돌아가기\n\n");
+        printf("    1. 플레이\n");
+        printf("    2. 난이도 설정\n");
+        printf("    0. 메인 메뉴로 돌아가기\n\n");
 
         printf("----------------------------------------\n");
-        printf("메뉴 선택 : ");
+        printf("메뉴 선택: ");
 
         int scan_result = scanf("%d", &choice);
 

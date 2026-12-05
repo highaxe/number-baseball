@@ -571,7 +571,7 @@ void mystery_menu(void) {
             "\n"
             "             [" MYSTERY_TITLE_COL "미스터리 모드" RESET "]\n"
             "\n"
-            "   현재 난이도 : %s (%d턴)\n"
+            "   현재 난이도 : %s [%d턴]\n"
             "\n"
             "    1. 플레이\n"
             "    2. 난이도 설정\n"
