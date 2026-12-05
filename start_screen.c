@@ -75,7 +75,7 @@ void menu() {
             single_play_mode();
         }
         else if (input == 2) {
-            // 컴퓨터 대전 모드
+            computer_play_mode();
         }
         else if (input == 3) {
             turn_limit_mode();
