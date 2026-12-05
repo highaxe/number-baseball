@@ -11,13 +11,13 @@
     #define MYSTERY_TITLE_COL "\x1b[38;2;150;25;150m"
 #endif
 #ifndef OUT_COL
-    #define OUT_COL "\x1b[38;2;250;70;70m"
+    #define OUT_COL "\x1b[38;2;250;0;0m"
 #endif
 #ifndef BALL_COL
-    #define BALL_COL "\x1b[38;2;100;250;50m"
+    #define BALL_COL "\x1b[38;2;0;250;0m"
 #endif
 #ifndef STRIKE_COL
-    #define STRIKE_COL "\x1b[38;2;250;250;50m"
+    #define STRIKE_COL "\x1b[38;2;250;250;0m"
 #endif
 #ifndef ON_COL
     #define ON_COL "\x1b[38;2;50;250;50m"

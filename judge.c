@@ -3,14 +3,14 @@
 #include <string.h>
 
 // 글자 색깔
-#ifndef RED
-    #define RED "\x1b[38;2;250;70;70m"
+#ifndef OUT_COL
+    #define OUT_COL "\x1b[38;2;250;0;0m"
 #endif
 #ifndef BALL_COL
-    #define BALL_COL "\x1b[38;2;100;250;50m"
+    #define BALL_COL "\x1b[38;2;0;250;0m"
 #endif
 #ifndef STRIKE_COL
-    #define STRIKE_COL "\x1b[38;2;250;250;50m"
+    #define STRIKE_COL "\x1b[38;2;250;250;0m"
 #endif
 #ifndef RESET
     #define RESET "\033[0m"
@@ -80,7 +80,7 @@ bool judge(int answer, int guess, int* strike, int* ball, bool print_judge) {
     
     if (print_judge) {
         if (s_cnt == 0 && b_cnt == 0) {
-            printf(RED "OUT\n" RESET);
+            printf(OUT_COL "OUT\n" RESET);
             sound_out();
         }
         else {
@@ -113,7 +113,7 @@ void judge_string(char* dest, int answer, int guess) {
 
     // 판정 결과를 문자열로 저장
     if (s_count == 0 && b_count == 0) {
-        sprintf(dest, RED "OUT" RESET);
+        sprintf(dest, OUT_COL "OUT" RESET);
     }
     else {
         char* p = dest;
