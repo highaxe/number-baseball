@@ -128,45 +128,59 @@ int show_history() {
 
     printf("[연승 기록]\n");
     printf(GRAY "------------------------------\n" RESET);
-    printf("현재 연승 : " BLUE "%d회" RESET "\n", current_streak);
-    printf("최고 연승 : " YELLOW "%d회" RESET "\n", best_streak);
+    printf("현재 연승 : " BLUE "%d회" RESET, current_streak);
+    printf(" / 최고 연승 : " YELLOW "%d회\n" RESET, best_streak);
     printf(GRAY "------------------------------\n" RESET);
 
     printf("\n[자릿수별 최고 기록]\n");
     printf(GRAY "------------------------------\n" RESET);
 
-    printf("3자리 최소 턴 : ");
-    if (min_turn_3 == 0) {
-        printf("기록 없음\n");
+    printf("3자리 | 최소 턴 : ");
+    if (min_turn_3 == 0)
+    {
+        printf("기록 없음");
     }
-    else {
-        printf(YELLOW "%d턴\n" RESET, min_turn_3);
-    }
-
-    printf("4자리 최소 턴 : ");
-    if (min_turn_4 == 0) {
-        printf("기록 없음\n");
-    }
-    else {
-        printf(YELLOW "%d턴\n" RESET, min_turn_4);
+    else
+    {
+        printf(YELLOW "%d턴" RESET, min_turn_3);
     }
 
-    printf("3자리 최단 시간 : ");
-    if (min_time_3 == -1) {
+    printf(" / 최단 시간 : ");
+    if (min_time_3 == -1)
+    {
         printf("기록 없음\n");
     }
-    else {
-        printf(YELLOW "%d:%02d\n" RESET,
-        min_time_3 / 60, min_time_3 % 60);
+    else
+    {
+        printf(YELLOW);
+        if (min_time_3 >= 3600)
+            printf("%d:", min_time_3 / 3600);
+        printf("%d:%02d\n" RESET,
+               (min_time_3 % 3600) / 60, min_time_3 % 60);
     }
 
-    printf("4자리 최단 시간 : ");
-    if (min_time_4 == -1) {
+    printf("4자리 | 최소 턴 : ");
+    if (min_turn_4 == 0)
+    {
+        printf("기록 없음");
+    }
+    else
+    {
+        printf(YELLOW "%d턴" RESET, min_turn_4);
+    }
+
+    printf(" / 최단 시간 : ");
+    if (min_time_4 == -1)
+    {
         printf("기록 없음\n");
     }
-    else {
-        printf(YELLOW "%d:%02d\n" RESET,
-        min_time_4 / 60, min_time_4 % 60);
+    else
+    {
+        printf(YELLOW);
+        if (min_time_4 >= 3600)
+            printf("%d:", min_time_4 / 3600);
+        printf("%d:%02d\n" RESET,
+               (min_time_4 % 3600) / 60, min_time_4 % 60);
     }
 
     printf(GRAY "------------------------------\n" RESET);
@@ -180,7 +194,7 @@ int show_history() {
             fgets(data[i], 1000, fp);
         }
         // Print from latest
-        printf("최근 %d개 게임\n", line_count);
+        printf("\n[최근 %d개 게임]\n", line_count);
         printf(GRAY "------------------------------\n" RESET);
         for (int i = line_count - 1; i >= 0; i--) {
             print_history(data[i]);
@@ -204,7 +218,7 @@ int show_history() {
             fgets(data[i], 1000, fp);
         }
         // Print from latest
-        printf("\n\n[최근 10개 게임]\n");
+        printf("\n[최근 10개 게임]\n");
         printf(GRAY "------------------------------\n" RESET);
         for (int i = 9; i >= 0; i--) {
             print_history(data[i]);
