@@ -66,7 +66,7 @@ void mystery_mode(void) {
     // 시작 시간
     time_t start_time = time(NULL);
 
-    // 게임 진행 상황 담는 배열 (최대 30턴)
+    // 게임 진행 상황 담는 배열 (최대 40턴)
     char turn_log[41][256];
 
     // 유효하지 않은 입력일 시 규칙을 새로 정하지 않음
@@ -352,7 +352,17 @@ void mystery_info(void) {
     printf("최소 하나의 제한 규칙은 활성화되어 있어야 합니다.\n");
     printf("제한 규칙을 위반하면 다시 입력해야 합니다.\n");
     printf("잘못된 입력은 턴을 소모하지 않습니다.\n");
-    printf("최대 %d턴 이내에 정답을 맞혀야 합니다.\n", mystery_max_turn);
+    printf("\n[난이도 설정]\n");
+
+    for (int i = 0; i < 4; i++) {
+        printf("%s : %d턴\n", mystery_names[i], mystery_turns[i]);
+    }
+
+    printf("현재 난이도 : %s (%d턴)\n",
+           mystery_names[mystery_difficulty - 1], mystery_max_turn);
+
+    printf("난이도 설정에서 제한 턴 수를 변경할 수 있습니다.\n");
+    printf("제한 턴 이내에 정답을 맞혀야 합니다.\n\n");
     printf("정답을 맞히면 승리합니다.\n");
     printf("제한 턴을 모두 소모하면 패배합니다.\n");
     printf("=============================\n");
@@ -360,7 +370,6 @@ void mystery_info(void) {
     // Enter 입력
     printf("[Enter] 메뉴로 돌아가기\n");
     while (getchar() != '\n');
-
 }
 
 void mystery_rule_setting(void) {
