@@ -67,7 +67,7 @@ void mystery_mode(void) {
     time_t start_time = time(NULL);
 
     // 게임 진행 상황 담는 배열 (최대 30턴)
-    char turn_log[31][256];
+    char turn_log[41][256];
 
     // 유효하지 않은 입력일 시 규칙을 새로 정하지 않음
     bool invalid_input = false;
@@ -466,6 +466,7 @@ void mystery_difficulty_setting(void) {
 
         if (choice >= 1 && choice <= 4) {
             mystery_difficulty = choice;
+            mystery_max_turn = mystery_turns[choice - 1];
         }
     }
 }
