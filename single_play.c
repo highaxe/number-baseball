@@ -40,7 +40,7 @@ void single_play_mode(void) {
     time_t start_time = time(NULL);   // 게임 시작 시각 기록
     
     // 게임 진행 상황 담는 배열 (최대 256턴)
-    char arr[256][64];
+    char arr[256][128];
 
     while (1) {
 
@@ -103,7 +103,7 @@ void single_play_mode(void) {
 
         // 판정
         int guess = atoi(input);
-        bool correct = judge(answer, guess, NULL, NULL, true);
+        bool correct = judge(answer, guess, NULL, NULL, false);
 
         // 정답일 시 종료
         if (correct) break;
