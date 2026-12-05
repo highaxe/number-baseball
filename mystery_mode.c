@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <time.h>
+#include <string.h>
+
 
 
 // 글자 색깔
@@ -195,6 +197,24 @@ void mystery_mode(void) {
         // 'q' 입력 시 종료
         if (is_game_quit(input)) {
             return;
+        }
+
+        // 디버그 모드 성공/실패
+        if (debug == true) {
+            if (strcmp(input, "success") == 0) {
+                time_t end_time = time(NULL);
+                int time_sec = (int)difftime(end_time, start_time);
+                result_screen(4, answer, true, turn, time_sec);
+                save_history(end_time, 4, answer, true, turn, time_sec);
+                return;
+            }
+            else if (strcmp(input, "fail") == 0) {
+                time_t end_time = time(NULL);
+                int time_sec = (int)difftime(end_time, start_time);
+                result_screen(4, answer, false, turn, time_sec);
+                save_history(end_time, 4, answer, false, turn, time_sec);
+                return;
+            }
         }
 
         // 유효성 검사
