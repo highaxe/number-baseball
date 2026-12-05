@@ -5,8 +5,6 @@
 #include <time.h>
 #include <string.h>
 
-#define MAX_TURNS 10
-
 int turn_limit_difficulty = 2;
 
 const char* turn_limit_names[4] = {
@@ -42,6 +40,7 @@ void turn_limit_play(void) {
     int answer = 0;
     int turn = 1;
     bool correct = false;
+    int max_turns = turn_limit_turns[turn_limit_difficulty - 1];
 
     // 정답 숫자 생성
     generate_answer(number_digit, &answer);
@@ -53,10 +52,10 @@ void turn_limit_play(void) {
     char input[100] = "";
 
     // 게임 진행 상황 담는 배열
-    char arr[10][64];
+    char arr[20][64];
 
     // 턴
-    while (turn <= MAX_TURNS) {
+    while (turn <= max_turns) {
 
         // 화면 클리어
         system("cls");
@@ -68,7 +67,7 @@ void turn_limit_play(void) {
             "\n"
             "%d턴 안에 정답을 맞혀보세요!\n"
             "(중도 포기: q)\n"
-            "\n", MAX_TURNS
+            "\n", max_turns
         );
 
         // 디버그 모드일 시 정답 표시
@@ -126,7 +125,7 @@ void turn_limit_play(void) {
         judge_string(arr[turn - 1] + strlen(arr[turn - 1]), answer, guess);
         
         // 최대 턴에 도달하면 게임 종료
-        if(turn >= MAX_TURNS){
+        if(turn >= max_turns){
             break;
         }
 
