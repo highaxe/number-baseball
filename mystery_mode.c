@@ -112,6 +112,13 @@ void mystery_mode(void) {
         }
         putchar('\n');
 
+        // 사운드
+        if (invalid_input == false && turn != 1) {
+            if (strike != 0) sound_strike();
+            if (ball != 0) sound_ball();
+            if (strike == 0 && ball == 0) sound_out();
+        }
+
         // 현재 턴 출력
         printf("%d / %d턴\n", turn, mystery_max_turn);
 

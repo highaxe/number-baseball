@@ -34,6 +34,8 @@ void single_play_mode(void) {
     int answer = 0;                 //정답 숫자(정수형)
     int turn = 1;                   //게임 턴 수
     char input[20] = "";            //사용자 입력을 저장할 문자 배열
+    int ball = 0;
+    int strike = 0;
 
     generate_answer(number_digit, &answer);  //정답 난수 생성(FR_003)
 
@@ -66,6 +68,13 @@ void single_play_mode(void) {
         for (int i = 1; i < 256 && i <= turn - 1; i++) {
             printf("%s", turn_log[i]);
             putchar('\n');
+        }
+
+        // 사운드
+        if (turn != 1) {
+            if (strike != 0) sound_strike();
+            if (ball != 0) sound_ball();
+            if (strike == 0 && ball == 0) sound_out();
         }
 
         // 화면 나머지 출력
@@ -114,8 +123,8 @@ void single_play_mode(void) {
 
         // 판정
         int guess = atoi(input);
-        bool correct = judge(answer, guess, NULL, NULL, false);
-
+        bool correct = judge(answer, guess, &strike, &ball, false);
+        
         // 정답일 시 종료
         if (correct) break;
 

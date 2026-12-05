@@ -117,7 +117,8 @@ void computer_play_mode(void) {
     int com_answer = 0;                //컴퓨터 정답 숫자(정수형)
     int turn = 0;                   //게임 턴 수
     char input[20];                 //사용자 입력을 저장할 문자 배열
-    
+    int ball, strike;               //사운드 재생에 이용
+
     generate_answer(number_digit, &my_answer); //내가 맞출 정답 난수 생성
     generate_answer(number_digit, &com_answer); // 컴퓨터가 맞출 정답 난수 생성
     
@@ -190,6 +191,13 @@ void computer_play_mode(void) {
             "----------------------------------------\n"
         );
 
+        // 사운드
+        if (turn != 1) {
+            if (strike != 0) sound_strike();
+            if (ball != 0) sound_ball();
+            if (strike == 0 && ball == 0) sound_out();
+        }
+
         validate_input(input, number_digit, true);        // 직전 턴 입력 오류 있으면 오류 메시지 출력
 
         // [1] 플레이어 턴 입력
@@ -232,7 +240,7 @@ void computer_play_mode(void) {
 
         // 플레이어 판정
         int my_guess = atoi(input);
-        bool my_win = judge(my_answer, my_guess, NULL, NULL, false);
+        bool my_win = judge(my_answer, my_guess, &strike, &ball, false);
 
         // 플레이어가 먼저 정답을 맞힌 경우, 플레이어 승리
         if (my_win) {
