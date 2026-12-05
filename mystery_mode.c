@@ -30,6 +30,13 @@ extern bool debug;
 
 int rule_enabled[9] = {1, 1, 1, 1, 1, 1, 1, 1, 1};
 int mystery_max_turn = 30;
+int mystery_difficulty = 2;
+
+const char* mystery_names[4] = {
+    "쉬움", "보통", "어려움", "극한"
+};
+
+int mystery_turns[4] = {40, 30, 20, 10};
 
 void generate_answer(int digit, int* answer);
 int is_game_quit(const char* input);
@@ -414,6 +421,55 @@ void mystery_rule_setting(void) {
     }
 }
 
+void mystery_difficulty_setting(void) {
+
+    int choice;
+
+    while (1) {
+
+        system("cls");
+
+        printf("----------------------------------------\n");
+        printf("             [" MYSTERY_TITLE_COL "난이도 설정" RESET "]\n\n");
+
+        for (int i = 0; i < 4; i++) {
+            printf("%d. %s (%d턴)",
+                i + 1, mystery_names[i], mystery_turns[i]);
+
+            if (mystery_difficulty == i + 1) {
+                printf(" [현재 설정]");
+            }
+
+            printf("\n");
+        }
+
+        printf("0. 돌아가기\n\n");
+        printf("----------------------------------------\n");
+        printf("난이도 선택 : ");
+
+        int scan_result = scanf("%d", &choice);
+
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF);
+
+        if (scan_result == EOF) {
+            return;
+        }
+
+        if (scan_result != 1) {
+            continue;
+        }
+
+        if (choice == 0) {
+            return;
+        }
+
+        if (choice >= 1 && choice <= 4) {
+            mystery_difficulty = choice;
+        }
+    }
+}
+
 void mystery_menu(void) {
     int choice;
 
@@ -428,13 +484,18 @@ void mystery_menu(void) {
             "\n"
             "             [" MYSTERY_TITLE_COL "미스터리 모드" RESET "]\n"
             "\n"
-            "    0. 메인 메뉴로 돌아가기\n"
+            "현재 난이도 : %s (%d턴)\n"
+            "\n"
             "    1. 플레이\n"
-            "    2. 제한 규칙 설정\n"
-            "    3. 모드 설명\n"
+            "    2. 난이도 설정\n"
+            "    3. 제한 규칙 설정\n"
+            "    4. 모드 설명\n"
+            "    0. 메인 메뉴로 돌아가기\n"
             "\n"
             "----------------------------------------\n"
-            "메뉴 선택: "
+            "메뉴 선택: ",
+            mystery_names[mystery_difficulty - 1],
+            mystery_turns[mystery_difficulty - 1]
         );
 
         // 입력받기
@@ -457,9 +518,12 @@ void mystery_menu(void) {
             mystery_mode();
         }
         else if (choice == 2) {
-            mystery_rule_setting();
+            mystery_difficulty_setting();
         }
         else if (choice == 3) {
+            mystery_rule_setting();
+        }
+        else if (choice == 4) {
             mystery_info();
         }
         else if (choice == 0) {
