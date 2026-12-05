@@ -326,22 +326,50 @@ void mystery_mode(void) {
         
         // 볼 봉인
         if (rule == 1) {
-            sprintf(p, STRIKE_COL "%dS " BALL_COL "?B" RESET, strike);
+            // 스트라이크
+            sprintf(p, STRIKE_COL "S ");
+            p += strlen(p);
+            for (int i = 0; i < strike; i++) {
+                sprintf(p, "%s", "●");
+                p += strlen(p);
+            }
+            for (int i = 0; i < number_digit - strike; i++) {
+                sprintf(p, "%s", "○");
+                p += strlen(p);
+            }
+            // 볼
+            sprintf(p, BALL_COL " B  ? " RESET);
         }
         // 스트라이크 봉인
         else if (rule == 2) {
-            sprintf(p, STRIKE_COL "?S " BALL_COL "%dB" RESET, ball);
+            // 스트라이크
+            sprintf(p, STRIKE_COL "S  ? ");
+            p += strlen(p);
+            // 볼
+            sprintf(p, BALL_COL " B ");
+            p += strlen(p);
+            for (int i = 0; i < ball; i++) {
+                sprintf(p, "%s", "●");
+                p += strlen(p);
+            }
+            for (int i = 0; i < number_digit - ball; i++) {
+                sprintf(p, "%s", "○");
+                p += strlen(p);
+            }
+            sprintf(p, RESET);
         }
         // 스트라이크, 볼 합
         else if (rule == 8) {
-            // 합이 0이면 빨간색 0
-            if (strike + ball == 0) {
-                sprintf(p, STRIKE_COL "S" RESET " + " BALL_COL "B" RESET " = " OUT_COL "0" RESET);
+            sprintf(p, STRIKE_COL "S" RESET " + " BALL_COL "B " RESET);
+            p += strlen(p);
+            for (int i = 0; i < strike + ball; i++) {
+                sprintf(p, "%s", "●");
+                p += strlen(p);
             }
-            else {
-                sprintf(p, STRIKE_COL "S" RESET " + " BALL_COL "B" RESET " = %d" RESET, strike + ball);
+            for (int i = 0; i < number_digit * 2 - (strike + ball); i++) {
+                sprintf(p, "%s", "○");
+                p += strlen(p);
             }
-            
         }
         // 아웃
         else if (strike == 0 && ball == 0) {
@@ -349,7 +377,27 @@ void mystery_mode(void) {
         }
         // 스트라이크, 볼
         else {
-            sprintf(p, STRIKE_COL "%dS " BALL_COL "%dB" RESET, strike, ball);
+            sprintf(p, STRIKE_COL "S ");
+            p += strlen(p);
+            for (int i = 0; i < strike; i++) {
+                sprintf(p, "%s", "●");
+                p += strlen(p);
+            }
+            for (int i = 0; i < number_digit - strike; i++) {
+                sprintf(p, "%s", "○");
+                p += strlen(p);
+            }
+            sprintf(p, BALL_COL " B ");
+            p += strlen(p);
+            for (int i = 0; i < ball; i++) {
+                sprintf(p, "%s", "●");
+                p += strlen(p);
+            }
+            for (int i = 0; i < number_digit - ball; i++) {
+                sprintf(p, "%s", "○");
+                p += strlen(p);
+            }
+            sprintf(p, RESET);
         }
 
         // 성공
