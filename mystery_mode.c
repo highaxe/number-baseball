@@ -412,7 +412,7 @@ void mystery_info(void) {
         "- 제한 규칙을 위반하면 다시 입력해야 합니다.\n"
         "- 잘못된 입력은 턴을 소모하지 않습니다.\n"
         "- 난이도 설정에서 제한 턴 수를 변경할 수 있습니다.\n"
-        "- 제한 턴 이내에 정답을 맞혀야 합니다.\n\n"
+        "- 제한 턴 이내에 정답을 맞혀야 합니다.\n"
         "- 정답을 맞히면 승리합니다.\n"
         "- 제한 턴을 모두 소모하면 패배합니다.\n"
         "\n"
@@ -513,11 +513,11 @@ void mystery_difficulty_setting(void) {
         system("cls");
 
         printf("----------------------------------------\n");
+        printf("\n");
         printf("             [" MYSTERY_TITLE_COL "난이도 설정" RESET "]\n\n");
-
+        printf("    0. 돌아가기\n");
         for (int i = 0; i < 4; i++) {
-            printf("%d. %s (%d턴)",
-                i + 1, mystery_names[i], mystery_turns[i]);
+            printf("    %d. [%d턴] %s", i + 1, mystery_turns[i], mystery_names[i]);
 
             if (mystery_difficulty == i + 1) {
                 printf(" [현재 설정]");
@@ -525,10 +525,9 @@ void mystery_difficulty_setting(void) {
 
             printf("\n");
         }
-
-        printf("0. 돌아가기\n\n");
+        printf("\n");
         printf("----------------------------------------\n");
-        printf("난이도 선택 : ");
+        printf("난이도 선택: ");
 
         int scan_result = scanf("%d", &choice);
 
@@ -594,7 +593,6 @@ void mystery_menu(void) {
         
 
         // 입력받기
-        printf("메뉴 선택: ");
         if (scanf("%d", &choice) != 1) {
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF);
