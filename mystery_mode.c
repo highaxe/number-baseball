@@ -48,7 +48,7 @@ int mystery_turns[4] = {40, 30, 20, 10};
 
 void generate_answer(int digit, int* answer);
 int is_game_quit(const char* input);
-int validate_input(const char* input, int digit_len);
+int validate_input(const char* input, int digit_len, bool do_print);
 bool judge(int answer, int guess, int* strike, int* ball, bool print_judge);
 
 
@@ -188,7 +188,7 @@ void mystery_mode(void) {
         printno = 0;
 
         if (input[0] != '\0') {
-            validate_input(input, number_digit);
+            validate_input(input, number_digit, true);
         }
 
         // 입력받기
@@ -225,7 +225,7 @@ void mystery_mode(void) {
         }
 
         // 유효성 검사
-        if (!validate_input(input, number_digit)) {
+        if (!validate_input(input, number_digit, false)) {
             invalid_input = true;
             continue;
         }

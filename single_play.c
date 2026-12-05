@@ -10,7 +10,7 @@ extern bool debug;
 //외부 모듈 함수를 선언
 void generate_answer(int n, int answer[]);
 int is_game_quit(const char *input);
-int validate_input(const char *input, int digit_len);
+int validate_input(const char *input, int digit_len, bool do_print);
 bool judge(int answer, int guess, int* strike, int* ball, bool print_judge);
 void judge_string(char* dest, int answer, int guess);
 int result_screen(int playmod, int number, bool result, int turn, int time_sec);
@@ -39,8 +39,8 @@ void single_play_mode(void) {
 
     time_t start_time = time(NULL);   // 게임 시작 시각 기록
     
-    // 게임 진행 상황 담는 배열 (최대 256턴)
-    char arr[256][128];
+    // 게임 진행 상황 담는 배열 (최대 255턴)
+    char turn_log[256][128];
 
     while (1) {
 
@@ -63,8 +63,8 @@ void single_play_mode(void) {
         }
 
         // 게임 진행 상황 출력
-        for (int i = 0; i < 256 && i < turn - 1; i++) {
-            printf("%s", arr[i]);
+        for (int i = 1; i < 256 && i <= turn - 1; i++) {
+            printf("%s", turn_log[i]);
             putchar('\n');
         }
 
@@ -76,7 +76,7 @@ void single_play_mode(void) {
 
         // 이전 입력이 존재할 경우에만 에러 메시지 출력
         if (input[0] != '\0') {
-            validate_input(input, number_digit);
+            validate_input(input, number_digit, true);
         }
 
         // 입력받기
@@ -108,7 +108,7 @@ void single_play_mode(void) {
         }
 
         // 유효성 검사
-        if (!validate_input(input, number_digit)) {
+        if (!validate_input(input, number_digit, false)) {
             continue; // turn++ 안하고 while 루프 처음으로 돌아감
         }
 
@@ -121,8 +121,8 @@ void single_play_mode(void) {
 
         // 문자열에 저장
         if (turn <= 256) {
-            sprintf(arr[turn - 1], "[%d턴] %d ", turn, guess);
-            judge_string(arr[turn - 1] + strlen(arr[turn - 1]), answer, guess);
+            sprintf(turn_log[turn], "[%d턴] %d ", turn, guess);
+            judge_string(turn_log[turn] + strlen(turn_log[turn]), answer, guess);
         }
 
         // 턴 수 증가

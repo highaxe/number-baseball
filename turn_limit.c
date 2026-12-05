@@ -52,7 +52,7 @@ void turn_limit_play(void) {
     char input[100] = "";
 
     // 게임 진행 상황 담는 배열
-    char arr[20][64];
+    char turn_log[20][64];
 
     // 턴
     while (turn <= max_turns) {
@@ -76,8 +76,8 @@ void turn_limit_play(void) {
         }
 
         // 게임 진행 상황 출력
-        for (int i = 0; i < turn - 1; i++) {
-            printf("%s", arr[i]);
+        for (int i = 1; i <= turn - 1; i++) {
+            printf("%s", turn_log[i]);
             putchar('\n');
         }
 
@@ -89,7 +89,7 @@ void turn_limit_play(void) {
 
         // 이전 입력이 존재할 경우에만 에러 메시지 출력
         if (input[0] != '\0') {
-                validate_input(input, number_digit);
+                validate_input(input, number_digit, true);
         }
 
         // 입력받기
@@ -125,13 +125,13 @@ void turn_limit_play(void) {
         }
 
         // 유효하지 않은 입력일 시 다시 입력
-        if (!validate_input(input, number_digit)) {
+        if (!validate_input(input, number_digit, false)) {
             continue;
         }
 
         // 판정
         int guess = atoi(input);
-        correct = judge(answer, guess, NULL, NULL, true);
+        correct = judge(answer, guess, NULL, NULL, false);
 
         // 정답일 시 종료
         if (correct) {
@@ -139,8 +139,8 @@ void turn_limit_play(void) {
         }
 
         // 문자열에 저장
-        sprintf(arr[turn - 1], "[%d턴] %d ", turn, guess);
-        judge_string(arr[turn - 1] + strlen(arr[turn - 1]), answer, guess);
+        sprintf(turn_log[turn], "[%d턴] %d ", turn, guess);
+        judge_string(turn_log[turn] + strlen(turn_log[turn]), answer, guess);
         
         // 최대 턴에 도달하면 게임 종료
         if(turn >= max_turns){
