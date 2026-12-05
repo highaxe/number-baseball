@@ -44,26 +44,59 @@ int show_history() {
     // 화면 클리어
     system("cls");
     
-    // Get file's line count
+    // 전체 기록 수 및 연승 계산
     char buffer[1000];
     int line_count = 0;
-    while (fgets(buffer, 1000, fp) != NULL) line_count++;
-    rewind(fp);
+    int current_streak = 0;
+    int best_streak = 0;
 
-    if (line_count == 0) {
-        printf(GRAY "------------------------------\n" RESET);
-        printf("기록이 없습니다\n");
-        printf(GRAY "------------------------------\n" RESET);
-        fclose(fp);
+    long long l_time;
+    int playmod, number, result, turn, time_sec;
 
-        // Enter 입력
-        printf("[Enter] 메뉴로 돌아가기\n");
-        int ch;
-        while ((ch = getchar()) != '\n' && ch != EOF);
+        while (fgets(buffer, 1000, fp) != NULL) {
+        line_count++;
 
-        return 0;
-    }
-    else if (line_count < 10) {
+        if (sscanf(buffer, "%lld %d %d %d %d %d",
+            &l_time, &playmod, &number, &result,
+            &turn, &time_sec) != 6) {
+            continue;
+        }
+
+        if (result == 1) {
+            current_streak++;
+
+            if (current_streak > best_streak) {
+                best_streak = current_streak;
+            }
+        }
+        else if (result == 0) {
+            current_streak = 0;
+        }
+        }
+
+        rewind(fp);
+
+        if (line_count == 0) {
+            printf(GRAY "------------------------------\n" RESET);
+            printf("기록이 없습니다\n");
+            printf(GRAY "------------------------------\n" RESET);
+            fclose(fp);
+
+            // Enter 입력
+            printf("[Enter] 메뉴로 돌아가기\n");
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+
+            return 0;
+        }
+
+    printf("[연승 기록]\n");
+    printf(GRAY "------------------------------\n" RESET);
+    printf("현재 연승 : " BLUE "%d회" RESET "\n", current_streak);
+    printf("최고 연승 : " YELLOW "%d회" RESET "\n", best_streak);
+    printf(GRAY "------------------------------\n" RESET);
+
+    if (line_count < 10) {
         
         // Allocate memory
         char** data = (char**)malloc(line_count * sizeof(char*));
