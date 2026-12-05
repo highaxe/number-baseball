@@ -49,6 +49,8 @@ int show_history() {
     int line_count = 0;
     int current_streak = 0;
     int best_streak = 0;
+    int min_turn_3 = 0;
+    int min_turn_4 = 0;
 
     long long l_time;
     int playmod, number, result, turn, time_sec;
@@ -66,8 +68,20 @@ int show_history() {
             current_streak++;
 
             if (current_streak > best_streak) {
-                best_streak = current_streak;
+            best_streak = current_streak;
             }
+
+            // 자릿수별 최소 턴 기록
+            if (number >= 100 && number < 1000) {
+                if (min_turn_3 == 0 || turn < min_turn_3) {
+                min_turn_3 = turn;
+                }
+            }
+            else if (number >= 1000 && number < 10000) {
+                if (min_turn_4 == 0 || turn < min_turn_4) {
+                min_turn_4 = turn;
+            }
+        }
         }
         else if (result == 0) {
             current_streak = 0;
@@ -94,6 +108,27 @@ int show_history() {
     printf(GRAY "------------------------------\n" RESET);
     printf("현재 연승 : " BLUE "%d회" RESET "\n", current_streak);
     printf("최고 연승 : " YELLOW "%d회" RESET "\n", best_streak);
+    printf(GRAY "------------------------------\n" RESET);
+
+    printf("\n[자릿수별 최고 기록]\n");
+    printf(GRAY "------------------------------\n" RESET);
+
+    printf("3자리 최소 턴 : ");
+    if (min_turn_3 == 0) {
+        printf("기록 없음\n");
+    }
+    else {
+        printf(YELLOW "%d턴\n" RESET, min_turn_3);
+    }
+
+    printf("4자리 최소 턴 : ");
+    if (min_turn_4 == 0) {
+        printf("기록 없음\n");
+    }
+    else {
+        printf(YELLOW "%d턴\n" RESET, min_turn_4);
+    }
+
     printf(GRAY "------------------------------\n" RESET);
 
     if (line_count < 10) {
