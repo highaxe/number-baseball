@@ -2,6 +2,18 @@
 
 
 // 글자 색깔
+#ifndef MYSTERY_SUCCESS_COL
+    #define MYSTERY_SUCCESS_COL "\x1b[38;2;150;25;150m"
+#endif
+#ifndef MYSTERY_FAIL_COL
+    #define MYSTERY_FAIL_COL "\x1b[38;2;180;10;10m"
+#endif
+#ifndef COM_SUCCESS_COL
+    #define COM_SUCCESS_COL "\x1b[38;2;130;210;250m"
+#endif
+#ifndef COM_FAIL_COL
+    #define COM_FAIL_COL "\x1b[38;2;250;130;130m"
+#endif
 #ifndef YELLOW
     #define YELLOW "\x1b[38;2;250;250;70m"
 #endif
@@ -73,11 +85,11 @@ int result_screen(int playmod, int number, bool result, int turn, int time_sec) 
     else if (playmod == 2) {
         // 승리
         if (result == 1) {
-            printf("[" YELLOW "승리" RESET "]\n\n");
+            printf("[" COM_SUCCESS_COL "승리" RESET "]\n\n");
         }
         // 패배
         else {
-            printf("[" RED "패배" RESET "]\n\n");
+            printf("[" COM_FAIL_COL "패배" RESET "]\n\n");
         }
         printf("컴퓨터 대전 모드\n\n");
     }
@@ -93,14 +105,15 @@ int result_screen(int playmod, int number, bool result, int turn, int time_sec) 
         }
         printf("턴 제한 모드\n\n");
     }
+    // 미스터리 모드
     else if (playmod == 4) {
         // 성공
         if (result == 1) {
-            printf("[" YELLOW "성공" RESET "]\n\n");
+            printf("[" MYSTERY_SUCCESS_COL "성공" RESET "]\n\n");
         }
         // 실패
         else {
-            printf("[" RED "실패" RESET "]\n\n");
+            printf("[" MYSTERY_FAIL_COL "실패" RESET "]\n\n");
         }
         printf("미스터리 모드\n\n");
     }

@@ -158,6 +158,7 @@ void print_history(char* data) {
         }
         printf("턴 제한 모드 / ");
     }
+    // 미스터리 모드
     else if (playmod == 4) {
         if (result == 1) {
             printf("[" BLUE "성공" RESET "] ");
