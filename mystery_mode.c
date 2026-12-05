@@ -17,6 +17,12 @@
 #ifndef STRIKE_COL
     #define STRIKE_COL "\x1b[38;2;250;250;50m"
 #endif
+#ifndef ON_COL
+    #define ON_COL "\x1b[38;2;50;250;50m"
+#endif
+#ifndef OFF_COL
+    #define OFF_COL "\x1b[38;2;250;50;50m"
+#endif
 #ifndef GRAY
     #define GRAY "\033[90m"
 #endif
@@ -360,23 +366,46 @@ void mystery_rule_setting(void) {
     int choice;
     int count;
 
+
+    // 화면 아래에 메시지를 출력
+    int printno = 0;
+
     while (1) {
 
         // 화면 클리어
         system("cls");
 
-        printf("\n===== 제한 규칙 설정 =====\n");
-        printf("1. 볼 봉인 [%s]\n", rule_enabled[1] ? "ON" : "OFF");
-        printf("2. 스트라이크 봉인 [%s]\n", rule_enabled[2] ? "ON" : "OFF");
-        printf("3. 숫자 금지 [%s]\n", rule_enabled[3] ? "ON" : "OFF");
-        printf("4. 위치 고정 [%s]\n", rule_enabled[4] ? "ON" : "OFF");
-        printf("5. 합계 제한 [%s]\n", rule_enabled[5] ? "ON" : "OFF");
-        printf("6. 오름차순 제한 [%s]\n", rule_enabled[6] ? "ON" : "OFF");
-        printf("7. 내림차순 제한 [%s]\n", rule_enabled[7] ? "ON" : "OFF");
-        printf("8. 통합 판정 [%s]\n", rule_enabled[8] ? "ON" : "OFF");
-        printf("0. 돌아가기\n");
+        // 화면 출력
+        printf(
+            "----------------------------------------\n"
+            "\n"
+            "             [" MYSTERY_TITLE_COL "제한 규칙 설정" RESET "]\n"
+            "\n");
+
+        
+        printf("    1. 볼 봉인 [%s" RESET "]\n", rule_enabled[1] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    2. 스트라이크 봉인 [%s" RESET "]\n", rule_enabled[2] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    3. 숫자 금지 [%s" RESET "]\n", rule_enabled[3] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    4. 위치 고정 [%s" RESET "]\n", rule_enabled[4] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    5. 합계 제한 [%s" RESET "]\n", rule_enabled[5] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    6. 오름차순 제한 [%s" RESET "]\n", rule_enabled[6] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    7. 내림차순 제한 [%s" RESET "]\n", rule_enabled[7] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    8. 통합 판정 [%s" RESET "]\n", rule_enabled[8] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    0. 돌아가기\n");
+        printf("\n"
+            "----------------------------------------\n");
+
+        
+        // 메시지 출력
+        if (printno == 1) printf("잘못된 입력입니다.\n");
+        else if (printno == 2) printf("잘못된 메뉴 번호입니다.\n");
+        else if (printno == 3) printf("최소 하나의 제한 규칙은 활성화되어 있어야 합니다.\n");
+        printno = 0;
+
+        
         printf("선택: ");
 
+        // 입력받기
         if (scanf("%d", &choice) != 1) {
             int ch;
 
@@ -386,16 +415,17 @@ void mystery_rule_setting(void) {
                 return;
             }
 
-            printf("잘못된 입력입니다.\n");
+            printno = 1;
             continue;
         }
 
+        // 돌아가기
         if (choice == 0) {
             return;
         }
 
         if (choice < 1 || choice > 8) {
-            printf("잘못된 메뉴 번호입니다.\n");
+            printno = 2;
             continue;
         }
 
@@ -406,7 +436,7 @@ void mystery_rule_setting(void) {
         }
 
         if (count == 1 && rule_enabled[choice] == 1) {
-            printf("최소 하나의 제한 규칙은 활성화되어 있어야 합니다.\n");
+            printno = 3;
             continue;
         }
 
