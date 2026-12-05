@@ -89,7 +89,7 @@ void turn_limit_play(void) {
 
         // 이전 입력이 존재할 경우에만 에러 메시지 출력
         if (input[0] != '\0') {
-                validate_input(input, number_digit);
+                validate_input(input, number_digit, true);
         }
 
         // 입력받기
@@ -125,7 +125,7 @@ void turn_limit_play(void) {
         }
 
         // 유효하지 않은 입력일 시 다시 입력
-        if (!validate_input(input, number_digit)) {
+        if (!validate_input(input, number_digit, false)) {
             continue;
         }
 

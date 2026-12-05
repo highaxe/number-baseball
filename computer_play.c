@@ -10,7 +10,7 @@ extern bool debug;
 //외부 모듈 함수를 선언
 void generate_answer(int digit, int* answer);
 int is_game_quit(const char *input);
-int validate_input(const char *input, int digit_len);
+int validate_input(const char *input, int digit_len, bool do_print);
 bool judge(int answer, int guess, int* strike, int* ball, bool print_judge);
 void judge_string(char* dest, int answer, int guess);
 int result_screen(int playmod, int number, bool result, int turn, int time_sec);
@@ -190,7 +190,7 @@ void computer_play_mode(void) {
             "----------------------------------------\n"
         );
 
-        validate_input(input, number_digit);        // 직전 턴 입력 오류 있으면 오류 메시지 출력
+        validate_input(input, number_digit, true);        // 직전 턴 입력 오류 있으면 오류 메시지 출력
 
         // [1] 플레이어 턴 입력
         printf("[%d턴] 숫자: ", turn);
@@ -226,7 +226,7 @@ void computer_play_mode(void) {
         }
 
         // 유효성 검사 (실패 시 턴 증가 없이 다시 입력)
-        if (!validate_input(input, number_digit)) {
+        if (!validate_input(input, number_digit, false)) {
             continue;
         }
 

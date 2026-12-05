@@ -10,7 +10,7 @@ extern bool debug;
 //외부 모듈 함수를 선언
 void generate_answer(int n, int answer[]);
 int is_game_quit(const char *input);
-int validate_input(const char *input, int digit_len);
+int validate_input(const char *input, int digit_len, bool do_print);
 bool judge(int answer, int guess, int* strike, int* ball, bool print_judge);
 void judge_string(char* dest, int answer, int guess);
 int result_screen(int playmod, int number, bool result, int turn, int time_sec);
@@ -76,7 +76,7 @@ void single_play_mode(void) {
 
         // 이전 입력이 존재할 경우에만 에러 메시지 출력
         if (input[0] != '\0') {
-            validate_input(input, number_digit);
+            validate_input(input, number_digit, true);
         }
 
         // 입력받기
@@ -108,7 +108,7 @@ void single_play_mode(void) {
         }
 
         // 유효성 검사
-        if (!validate_input(input, number_digit)) {
+        if (!validate_input(input, number_digit, false)) {
             continue; // turn++ 안하고 while 루프 처음으로 돌아감
         }
 
