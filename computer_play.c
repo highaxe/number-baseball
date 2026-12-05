@@ -207,6 +207,24 @@ void computer_play_mode(void) {
             return;
         }
 
+        // 디버그 모드 성공/실패
+        if (debug == true) {
+            if (strcmp(input, "success") == 0) {
+                time_t end_time = time(NULL);
+                int time_sec = (int)difftime(end_time, start_time);
+                result_screen(2, my_answer, true, turn, time_sec);
+                save_history(end_time, 2, my_answer, true, turn, time_sec);
+                return;
+            }
+            else if (strcmp(input, "fail") == 0) {
+                time_t end_time = time(NULL);
+                int time_sec = (int)difftime(end_time, start_time);
+                result_screen(2, my_answer, false, turn, time_sec);
+                save_history(end_time, 2, my_answer, false, turn, time_sec);
+                return;
+            }
+        }
+
         // 유효성 검사 (실패 시 턴 증가 없이 다시 입력)
         if (!validate_input(input, number_digit)) {
             continue;

@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <time.h>
+#include <string.h>
+
 
 
 // 글자 색깔
@@ -16,6 +18,12 @@
 #endif
 #ifndef STRIKE_COL
     #define STRIKE_COL "\x1b[38;2;250;250;50m"
+#endif
+#ifndef ON_COL
+    #define ON_COL "\x1b[38;2;50;250;50m"
+#endif
+#ifndef OFF_COL
+    #define OFF_COL "\x1b[38;2;250;50;50m"
 #endif
 #ifndef GRAY
     #define GRAY "\033[90m"
@@ -51,7 +59,7 @@ void mystery_mode(void) {
     int upper_sum;
     int sum;
     int valid;
-    char input[20];
+    char input[20] = "";
     bool correct;
 
     generate_answer(number_digit, &answer);
@@ -64,6 +72,9 @@ void mystery_mode(void) {
 
     // 유효하지 않은 입력일 시 규칙을 새로 정하지 않음
     bool invalid_input = false;
+
+    // 에러 메시지 화면 아래에 표시
+    int printno = 0;
 
     while (turn <= mystery_max_turn) {
 
@@ -161,6 +172,17 @@ void mystery_mode(void) {
             printf("[통합 판정] 스트라이크와 볼의 합만 공개됩니다.\n");
         }
 
+        // 에러 메시지 출력
+        if (printno == 1) printf("금지된 숫자가 포함되어 있습니다.\n");
+        else if (printno == 2) printf("고정된 위치의 숫자가 올바르지 않습니다.\n");
+        else if (printno == 3) printf("숫자의 합이 지정된 범위를 벗어났습니다.\n");
+        else if (printno == 4) printf("숫자를 오름차순으로 입력해야 합니다.\n");
+        else if (printno == 5) printf("숫자를 내림차순으로 입력해야 합니다.\n");
+        printno = 0;
+
+        if (input[0] != '\0') {
+            validate_input(input, number_digit);
+        }
 
         // 입력받기
         printf("입력: ");
@@ -175,6 +197,24 @@ void mystery_mode(void) {
         // 'q' 입력 시 종료
         if (is_game_quit(input)) {
             return;
+        }
+
+        // 디버그 모드 성공/실패
+        if (debug == true) {
+            if (strcmp(input, "success") == 0) {
+                time_t end_time = time(NULL);
+                int time_sec = (int)difftime(end_time, start_time);
+                result_screen(4, answer, true, turn, time_sec);
+                save_history(end_time, 4, answer, true, turn, time_sec);
+                return;
+            }
+            else if (strcmp(input, "fail") == 0) {
+                time_t end_time = time(NULL);
+                int time_sec = (int)difftime(end_time, start_time);
+                result_screen(4, answer, false, turn, time_sec);
+                save_history(end_time, 4, answer, false, turn, time_sec);
+                return;
+            }
         }
 
         // 유효성 검사
@@ -195,7 +235,7 @@ void mystery_mode(void) {
             }
 
             if (valid == 0) {
-                printf("금지된 숫자가 포함되어 있습니다.\n");
+                printno = 1;
                 invalid_input = true;
                 continue;
             }
@@ -203,7 +243,7 @@ void mystery_mode(void) {
         // 고정 위치 검사
         else if (rule == 4) {
             if (input[fix_position] - '0' != fix_number) {
-                printf("고정된 위치의 숫자가 올바르지 않습니다.\n");
+                printno = 2;
                 invalid_input = true;
                 continue;
             }
@@ -217,7 +257,7 @@ void mystery_mode(void) {
             }
 
             if (sum < lower_sum || sum > upper_sum) {
-                printf("숫자의 합이 지정된 범위를 벗어났습니다.\n");
+                printno = 3;
                 invalid_input = true;
                 continue;
             }
@@ -234,7 +274,7 @@ void mystery_mode(void) {
             }
 
             if (valid == 0) {
-                printf("숫자를 오름차순으로 입력해야 합니다.\n");
+                printno = 4;
                 invalid_input = true;
                 continue;
             }
@@ -251,7 +291,7 @@ void mystery_mode(void) {
             }
 
             if (valid == 0) {
-                printf("숫자를 내림차순으로 입력해야 합니다.\n");
+                printno = 5;
                 invalid_input = true;
                 continue;
             }
@@ -325,33 +365,55 @@ void mystery_info(void) {
     // 화면 클리어
     system("cls");
 
+ 
+    // 출력
+    printf(
+        GRAY "----------------------------------------\n" RESET
+        "           [" MYSTERY_TITLE_COL "미스터리 모드 설명" RESET "]\n"
+        "\n"
+        "매 턴마다 무작위 제한 규칙이 적용되는 숫자야구입니다.\n"
+        "\n"
+        "   [제한 규칙 종류]\n"
+        "\n"
+        "   0. 제한 없음: 일반 숫자야구와 동일합니다.\n"
+        "   1. 볼 봉인: 볼의 개수가 공개되지 않습니다.\n"
+        "   2. 스트라이크 봉인: 스트라이크의 개수가 공개되지 않습니다.\n"
+        "   3. 숫자 금지: 지정된 숫자를 사용할 수 없습니다.\n"
+        "   4. 위치 고정: 지정된 위치에 지정된 숫자를 입력해야 합니다.\n"
+        "   5. 합계 제한: 각 자릿수의 합이 지정된 범위에 있어야 합니다.\n"
+        "   6. 오름차순 제한: 숫자를 작은 순서대로 입력해야 합니다.\n"
+        "   7. 내림차순 제한: 숫자를 큰 순서대로 입력해야 합니다.\n"
+        "   8. 통합 판정: 스트라이크와 볼의 합만 공개됩니다.\n"
+        "\n"
+        GRAY "----------------------------------------\n" RESET
+        "[Enter] 다음 페이지\n"
+    );
+    // 엔터 입력 받기
+    while (getchar() != '\n');
 
-    printf("\n===== 미스터리 모드 설명 =====\n");
-    printf("매 턴마다 무작위 제한 규칙이 적용되는 숫자야구입니다.\n");
+    // 화면 클리어
+    system("cls");
 
-    printf("\n[제한 규칙 종류]\n");
-    printf("0. 제한 없음: 일반 숫자야구와 동일합니다.\n");
-    printf("1. 볼 봉인: 볼의 개수가 공개되지 않습니다.\n");
-    printf("2. 스트라이크 봉인: 스트라이크의 개수가 공개되지 않습니다.\n");
-    printf("3. 숫자 금지: 지정된 숫자를 사용할 수 없습니다.\n");
-    printf("4. 위치 고정: 지정된 위치에 지정된 숫자를 입력해야 합니다.\n");
-    printf("5. 합계 제한: 각 자릿수의 합이 지정된 범위에 있어야 합니다.\n");
-    printf("6. 오름차순 제한: 숫자를 작은 순서대로 입력해야 합니다.\n");
-    printf("7. 내림차순 제한: 숫자를 큰 순서대로 입력해야 합니다.\n");
-    printf("8. 통합 판정: 스트라이크와 볼의 합만 공개됩니다.\n");
+    // 출력
+    printf(
+        GRAY "----------------------------------------\n" RESET
+        "           [" MYSTERY_TITLE_COL "미스터리 모드 설명" RESET "]\n"
+        "\n"
+        "- 활성화된 규칙과 제한 없음은 모두 동일한 확률로 적용됩니다.\n"
+        "- 제한 규칙 설정에서 각 규칙을 켜거나 끌 수 있습니다.\n"
+        "- 최소 하나의 제한 규칙은 활성화되어 있어야 합니다.\n"
+        "- 제한 규칙을 위반하면 다시 입력해야 합니다.\n"
+        "- 잘못된 입력은 턴을 소모하지 않습니다.\n"
+        "- 최대 %d턴 이내에 정답을 맞혀야 합니다.\n"
+        "- 정답을 맞히면 승리합니다.\n"
+        "- 제한 턴을 모두 소모하면 패배합니다.\n"
+        "\n"
+        GRAY "----------------------------------------\n" RESET
+        "[Enter] 메뉴로 돌아가기\n",
+        mystery_max_turn
+    );
 
-    printf("\n활성화된 규칙과 제한 없음은 모두 동일한 확률로 적용됩니다.\n");
-    printf("제한 규칙 설정에서 각 규칙을 켜거나 끌 수 있습니다.\n");
-    printf("최소 하나의 제한 규칙은 활성화되어 있어야 합니다.\n");
-    printf("제한 규칙을 위반하면 다시 입력해야 합니다.\n");
-    printf("잘못된 입력은 턴을 소모하지 않습니다.\n");
-    printf("최대 %d턴 이내에 정답을 맞혀야 합니다.\n", mystery_max_turn);
-    printf("정답을 맞히면 승리합니다.\n");
-    printf("제한 턴을 모두 소모하면 패배합니다.\n");
-    printf("=============================\n");
-
-    // Enter 입력
-    printf("[Enter] 메뉴로 돌아가기\n");
+    // 엔터 입력 받기
     while (getchar() != '\n');
 
 }
@@ -360,23 +422,46 @@ void mystery_rule_setting(void) {
     int choice;
     int count;
 
+
+    // 화면 아래에 메시지를 출력
+    int printno = 0;
+
     while (1) {
 
         // 화면 클리어
         system("cls");
 
-        printf("\n===== 제한 규칙 설정 =====\n");
-        printf("1. 볼 봉인 [%s]\n", rule_enabled[1] ? "ON" : "OFF");
-        printf("2. 스트라이크 봉인 [%s]\n", rule_enabled[2] ? "ON" : "OFF");
-        printf("3. 숫자 금지 [%s]\n", rule_enabled[3] ? "ON" : "OFF");
-        printf("4. 위치 고정 [%s]\n", rule_enabled[4] ? "ON" : "OFF");
-        printf("5. 합계 제한 [%s]\n", rule_enabled[5] ? "ON" : "OFF");
-        printf("6. 오름차순 제한 [%s]\n", rule_enabled[6] ? "ON" : "OFF");
-        printf("7. 내림차순 제한 [%s]\n", rule_enabled[7] ? "ON" : "OFF");
-        printf("8. 통합 판정 [%s]\n", rule_enabled[8] ? "ON" : "OFF");
-        printf("0. 돌아가기\n");
+        // 화면 출력
+        printf(
+            "----------------------------------------\n"
+            "\n"
+            "             [" MYSTERY_TITLE_COL "제한 규칙 설정" RESET "]\n"
+            "\n");
+
+        
+        printf("    1. 볼 봉인 [%s" RESET "]\n", rule_enabled[1] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    2. 스트라이크 봉인 [%s" RESET "]\n", rule_enabled[2] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    3. 숫자 금지 [%s" RESET "]\n", rule_enabled[3] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    4. 위치 고정 [%s" RESET "]\n", rule_enabled[4] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    5. 합계 제한 [%s" RESET "]\n", rule_enabled[5] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    6. 오름차순 제한 [%s" RESET "]\n", rule_enabled[6] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    7. 내림차순 제한 [%s" RESET "]\n", rule_enabled[7] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    8. 통합 판정 [%s" RESET "]\n", rule_enabled[8] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    0. 돌아가기\n");
+        printf("\n"
+            "----------------------------------------\n");
+
+        
+        // 메시지 출력
+        if (printno == 1) printf("잘못된 입력입니다.\n");
+        else if (printno == 2) printf("잘못된 메뉴 번호입니다.\n");
+        else if (printno == 3) printf("최소 하나의 제한 규칙은 활성화되어 있어야 합니다.\n");
+        printno = 0;
+
+        
         printf("선택: ");
 
+        // 입력받기
         if (scanf("%d", &choice) != 1) {
             int ch;
 
@@ -386,16 +471,17 @@ void mystery_rule_setting(void) {
                 return;
             }
 
-            printf("잘못된 입력입니다.\n");
+            printno = 1;
             continue;
         }
 
+        // 돌아가기
         if (choice == 0) {
             return;
         }
 
         if (choice < 1 || choice > 8) {
-            printf("잘못된 메뉴 번호입니다.\n");
+            printno = 2;
             continue;
         }
 
@@ -406,7 +492,7 @@ void mystery_rule_setting(void) {
         }
 
         if (count == 1 && rule_enabled[choice] == 1) {
-            printf("최소 하나의 제한 규칙은 활성화되어 있어야 합니다.\n");
+            printno = 3;
             continue;
         }
 
@@ -416,6 +502,10 @@ void mystery_rule_setting(void) {
 
 void mystery_menu(void) {
     int choice;
+
+    // 화면 아래에 메시지를 출력
+    int printno = 0;
+
 
     while (1) {
 
@@ -434,10 +524,17 @@ void mystery_menu(void) {
             "    3. 모드 설명\n"
             "\n"
             "----------------------------------------\n"
-            "메뉴 선택: "
         );
 
+        // 메시지 출력
+        if (printno == 1) printf("잘못된 입력입니다.\n");
+        else if (printno == 2) printf("잘못된 메뉴 번호입니다.\n");
+        // 초기화
+        printno = 0;
+        
+
         // 입력받기
+        printf("메뉴 선택: ");
         if (scanf("%d", &choice) != 1) {
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF);
@@ -446,7 +543,7 @@ void mystery_menu(void) {
                 return;
             }
 
-            printf("잘못된 입력입니다.\n");
+            printno = 1;
             continue;
         }
 
@@ -466,7 +563,7 @@ void mystery_menu(void) {
             return;
         }
         else {
-            printf("잘못된 메뉴 번호입니다.\n");
+            printno = 2;
         }
     }
 }

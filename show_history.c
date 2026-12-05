@@ -50,6 +50,8 @@ int show_history() {
     while (fgets(buffer, 1000, fp) != NULL) line_count++;
     rewind(fp);
 
+    char data[10][1000];
+
     if (line_count == 0) {
         printf(GRAY "------------------------------\n" RESET);
         printf("기록이 없습니다\n");
@@ -65,10 +67,8 @@ int show_history() {
     }
     else if (line_count < 10) {
         
-        // Allocate memory
-        char** data = (char**)malloc(line_count * sizeof(char*));
+        // Read from file
         for (int i = 0; i < line_count; i++) {
-            data[i] = (char*)malloc(1000);
             fgets(data[i], 1000, fp);
         }
         // Print from latest
@@ -78,10 +78,6 @@ int show_history() {
             print_history(data[i]);
         }
         printf(GRAY "------------------------------\n" RESET);
-        // Free
-        for (int i = 0; i < line_count; i++)
-            free(data[i]);
-        free(data);
     }
     else if (line_count >= 10) {
 
@@ -89,10 +85,8 @@ int show_history() {
         for (int i = 0; i < (line_count - 10); i++)
             fgets(buffer, 1000, fp);
         
-        // Allocate memory
-        char** data = (char**)malloc(10 * sizeof(char*));
+        // Read from file
         for (int i = 0; i < 10; i++) {
-            data[i] = (char*)malloc(1000);
             fgets(data[i], 1000, fp);
         }
         // Print from latest
@@ -102,10 +96,6 @@ int show_history() {
             print_history(data[i]);
         }
         printf(GRAY "------------------------------\n" RESET);
-        // Free
-        for (int i = 0; i < 10; i++)
-            free(data[i]);
-        free(data);
     }
     
 
@@ -121,7 +111,6 @@ int show_history() {
 void print_history(char* data) {
 
 
-    
     long long l_time;
     int playmod, number, result, turn, time_sec;
 
@@ -141,9 +130,8 @@ void print_history(char* data) {
         return;
     }
 
-
     // 날짜와 시간
-    printf("%d/%d/%d ", tm_end->tm_year - 100, tm_end->tm_mon + 1, tm_end->tm_mday);
+    printf("%d/%02d/%02d ", tm_end->tm_year - 100, tm_end->tm_mon + 1, tm_end->tm_mday);
     printf("%d:%02d ", tm_end->tm_hour, tm_end->tm_min);
     // 싱글 플레이 모드
     if (playmod == 1) {
@@ -170,6 +158,7 @@ void print_history(char* data) {
         }
         printf("턴 제한 모드 / ");
     }
+    // 미스터리 모드
     else if (playmod == 4) {
         if (result == 1) {
             printf("[" BLUE "성공" RESET "] ");

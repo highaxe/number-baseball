@@ -40,7 +40,7 @@ void single_play_mode(void) {
     time_t start_time = time(NULL);   // 게임 시작 시각 기록
     
     // 게임 진행 상황 담는 배열 (최대 256턴)
-    char arr[256][64];
+    char arr[256][128];
 
     while (1) {
 
@@ -96,6 +96,17 @@ void single_play_mode(void) {
             return;
         }
 
+        // 디버그 모드 성공/실패
+        if (debug == true) {
+            if (strcmp(input, "success") == 0) {
+                time_t end_time = time(NULL);
+                int time_sec = (int)difftime(end_time, start_time);
+                result_screen(1, answer, true, turn, time_sec);
+                save_history(end_time, 1, answer, true, turn, time_sec);
+                return;
+            }
+        }
+
         // 유효성 검사
         if (!validate_input(input, number_digit)) {
             continue; // turn++ 안하고 while 루프 처음으로 돌아감
@@ -103,7 +114,7 @@ void single_play_mode(void) {
 
         // 판정
         int guess = atoi(input);
-        bool correct = judge(answer, guess, NULL, NULL, true);
+        bool correct = judge(answer, guess, NULL, NULL, false);
 
         // 정답일 시 종료
         if (correct) break;
