@@ -41,7 +41,7 @@ void computer_play_mode(void) {
     2. 컴퓨터 후보 배열 생성
     -3자리라면 123~987까지 504개, 4자리라면 1234~9876까지 3024개를 com_list[] 배열에 저장.
     - 매 턴 중복 없이 무작위로 배치(20개 또는 50개)를 추출하기 위해 전체 후보 배열을 셔플(Fisher-Yates)
-    - search_idx로 현재까지 탐색 완료한 후보 위치를 관리
+    - 지금까지의 판정 기록(com_hist_guess, com_hist_s, com_hist_b)과 100% 일치하는 유효 후보만 선별
     
     3. 턴제 공방 루프(플레이어 턴 -> 컴퓨터 턴)
     1) 플레이어 턴
@@ -49,9 +49,8 @@ void computer_play_mode(void) {
     정답일 경우 : 플레이어의 승리 처리(save_history() 호출 후 result screen() 호출)
 
     2) 컴퓨터 턴
-   - 미탐색 구간(search_idx)에서 난이도별 배치 크기(batch_size)만큼 후보 샘플을 추출
-    - 샘플 내 각 후보를 이전 턴들의 판정 기록(com_hist_guess, com_hist_s, com_hist_b)과 대조하여 
-    과거 S/B 결과와 가장 많이 일치하는(점수가 가장 높은) 후보를 컴퓨터 추측값(com_guess)으로 선택
+   - 지금까지의 판정 기록(com_hist_guess, com_hist_s, com_hist_b)과 100% 일치하는 유효 후보만 선별
+    - 선별된 후보 중에서 무작위로 하나를 선택하여 컴퓨터 추측값(com_guess)으로 사용
     - 확인 완료한 구간만큼 search_idx를 전진시킨 뒤 judge() 함수 호출하여 판정 및 S/B 획득
     - 정답일 경우 : 컴퓨터의 승리 처리(save_history() 호출 후 result_screen() 호출)
     
@@ -75,8 +74,8 @@ void computer_play_mode(void) {
             "   컴퓨터 난이도를 선택하세요\n"
             "\n"
             "   [0] 메뉴로 돌아가기\n"
-            "   [1] 쉬움 (한 턴에 20개 후보 추론)\n"
-            "   [2] 어려움 (한 턴에 50개 후보 추론)\n"
+            "   [1] 쉬움 (가끔 실수하는 초보 상대)\n"
+            "   [2] 어려움 (경험 많은 고수 상대)\n"
             "\n"
             "----------------------------------------\n"
         );
@@ -150,17 +149,9 @@ void computer_play_mode(void) {
             total_cnt++;
         }
     }
-
-    // 전체 후보 배열에서 무작위 섞기(매 턴 중복없이 뽑기 위해)
-    for (int i = total_cnt - 1; i > 0; i--) {
-        int j = rand() % (i + 1);
-        int tmp = com_list[i];
-        com_list[i] = com_list[j];
-        com_list[j] = tmp;
-    }
-
+    
     int batch_size = (number_digit == 3) ? base_batch : (base_batch * 6);   // 3자리 수는 base_batch 그대로, 4자리 수는 후보군이 많으므로 처음 base_batch의 6배
-    int search_idx = 0;       // 후보군 검색 인덱스
+    int remain_cnt = total_cnt;       // 후보군 검색 인덱스
 
     // 이전 턴 진행 기록을 저장할 배열
     int com_hist_guess[256];
@@ -173,7 +164,7 @@ void computer_play_mode(void) {
     // 3. 턴제 공방 루프 ( 플레이어 턴 -> 컴퓨터 턴 )
     turn = 1;
     strcpy(input, (number_digit == 3) ? "123" : "1234");        // 첫 화면 에러 메시지 방지하기 위해 더미값
-   char log_list[256][256];
+    char log_list[256][256];
 
     while (1) {
         // 화면 클리어 및 상단 UI 출력
@@ -189,7 +180,6 @@ void computer_play_mode(void) {
       
         // 디버그 모드일 시 양쪽 정답 및 남은 후보 수 표시
         if (debug == true) {
-            int remain_cnt = total_cnt - search_idx;
             printf(GRAY "[디버그] 내 정답: %d / 컴퓨터 정답: %d (남은 후보: %d개)\n" RESET,
                    my_answer, com_answer, remain_cnt);
         }
@@ -265,43 +255,73 @@ void computer_play_mode(void) {
             return;
         }
 
-        // [2] 컴퓨터 턴: 미탐색 후보 중 batch_size만큼 샘플링하여 그중 가장 이전 힌트와 일치하는 후보 선택
-       
-
-       if (search_idx >= total_cnt) {
-            search_idx = 0; // 배열 범위 초과 방지용 안전장치
+        // [2] 컴퓨터 턴
+        bool use_hint[256] = {false}; // 쉬움 모드에서 14턴까지 55% 확률로 과거 힌트를 참고할지 여부를 저장하는 배열
+        for (int h = 0; h < hist_cnt; h++) {
+            // 어려움(level == 2)이거나 쉬움 15턴 이상이면 모든 힌트 100% 반영
+            if (level == 2 || turn >= 15 || (rand() % 100) < 55) {
+                use_hint[h] = true;
+            }
         }
+        
+        int valid_candidates[3024];
+        int valid_cnt = 0;
 
-        int batch_end = search_idx + batch_size;
-        if (batch_end > total_cnt) {
-            batch_end = total_cnt;
-        }
-
-        int com_guess = com_list[search_idx];
-        int best_score = -1;
-
-        // 뽑은 샘플(20개 또는 50개) 중에서 이전 힌트와 가장 잘 일치하는 후보 선택
-        for (int i = search_idx; i < batch_end; i++) {
+        for (int i = 0; i < total_cnt; i++) {
             int candidate = com_list[i];
-            int score = 0;
+            bool is_consistent = true;
 
             for (int h = 0; h < hist_cnt; h++) {
+                // 이미 불렀던 오답 숫자는 절대 다시 부르지 않음
+                if (candidate == com_hist_guess[h]) {
+                    is_consistent = false;
+                    break;
+                }
+
+           // 쉬움 모드에서 14턴까지 55% 확률로 과거 힌트를 참고하지 않음
+                if (!use_hint[h]) {
+                    continue;
+                }
+
                 int temp_s = 0, temp_b = 0;
                 judge(candidate, com_hist_guess[h], &temp_s, &temp_b, false);
 
-                if (temp_s == com_hist_s[h] && temp_b == com_hist_b[h]) {
-                    score += 10; // 과거 턴의 S/B 판정과 일치할 때마다 점수 부여
+                if (temp_s != com_hist_s[h] || temp_b != com_hist_b[h]) {
+                    is_consistent = false;
+                    break;
                 }
             }
 
-            if (score > best_score) {
-                best_score = score;
-                com_guess = candidate;
+            if (is_consistent) {
+                valid_candidates[valid_cnt++] = candidate;
             }
         }
 
-        // 이번 턴에 확인한 20개or50개 묶음만큼 탐색 위치 진행
-        search_idx = batch_end;
+        // 만약 쉬움 모드 확률 필터링으로 후보가 0개가 되었다면, 전체 미사용 후보 중 무작위 선택
+        if (valid_cnt == 0) {
+            for (int i = 0; i < total_cnt; i++) {
+                bool already_used = false;
+                for (int h = 0; h < hist_cnt; h++) {
+                    if (com_list[i] == com_hist_guess[h]) {
+                        already_used = true;
+                        break;
+                    }
+                }
+                if (!already_used) {
+                    valid_candidates[valid_cnt++] = com_list[i];
+                }
+            }
+        }
+
+        for (int i = valid_cnt - 1; i > 0; i--) {
+            int j = rand() % (i + 1);
+            int tmp = valid_candidates[i];
+            valid_candidates[i] = valid_candidates[j];
+            valid_candidates[j] = tmp;
+        }
+
+        int sample_limit = (valid_cnt < batch_size) ? valid_cnt : batch_size;
+        int com_guess = valid_candidates[rand() % sample_limit];        
 
         // 컴퓨터 판정
         int com_s = 0, com_b = 0;
@@ -324,6 +344,23 @@ void computer_play_mode(void) {
             com_hist_b[hist_cnt] = com_b;
             hist_cnt++;
         }
+
+        // 디버그 표시용 다음 턴 예상 남은 후보 수 갱신
+        int next_remain = 0;
+        for (int i = 0; i < total_cnt; i++) {
+            bool ok = true;
+            for (int h = 0; h < hist_cnt; h++) {
+                int ts = 0, tb = 0;
+                judge(com_list[i], com_hist_guess[h], &ts, &tb, false);
+                if (ts != com_hist_s[h] || tb != com_hist_b[h]) {
+                    ok = false;
+                    break;
+                }
+            }
+            if (ok) next_remain++;
+        }
+        remain_cnt = next_remain;
+
 
 
          // 이번 턴 나 & 컴퓨터 결과를 진행 기록 배열에 저장
