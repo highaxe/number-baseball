@@ -42,7 +42,7 @@ void single_play_mode(void) {
     time_t start_time = time(NULL);   // 게임 시작 시각 기록
     
     // 게임 진행 상황 담는 배열 (최대 255턴)
-    char turn_log[256][128];
+    char turn_log[256][256];
 
     while (1) {
 

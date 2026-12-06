@@ -3,14 +3,14 @@
 #include <string.h>
 
 // 글자 색깔
-#ifndef RED
-    #define RED "\x1b[38;2;250;70;70m"
+#ifndef OUT_COL
+    #define OUT_COL "\x1b[38;2;250;0;0m"
 #endif
 #ifndef BALL_COL
-    #define BALL_COL "\x1b[38;2;100;250;50m"
+    #define BALL_COL "\x1b[38;2;0;250;0m"
 #endif
 #ifndef STRIKE_COL
-    #define STRIKE_COL "\x1b[38;2;250;250;50m"
+    #define STRIKE_COL "\x1b[38;2;250;250;0m"
 #endif
 #ifndef RESET
     #define RESET "\033[0m"
@@ -80,7 +80,7 @@ bool judge(int answer, int guess, int* strike, int* ball, bool print_judge) {
     
     if (print_judge) {
         if (s_cnt == 0 && b_cnt == 0) {
-            printf(RED "OUT\n" RESET);
+            printf(OUT_COL "OUT\n" RESET);
             sound_out();
         }
         else {
@@ -112,31 +112,41 @@ void judge_string(char* dest, int answer, int guess) {
     judge(answer, guess, &s_count, &b_count, false);
 
     // 판정 결과를 문자열로 저장
-    if (s_count == 0 && b_count == 0) {
-        sprintf(dest, RED "OUT" RESET);
-    }
-    else {
-        char* p = dest;
-        sprintf(p, STRIKE_COL "S ");
+
+    // 스트라이크
+    char* p = dest;
+    sprintf(p, STRIKE_COL "S ");
+    p += strlen(p);
+    for (int i = 0; i < s_count; i++) {
+        sprintf(p, "%s", "●");
         p += strlen(p);
-        for (int i = 0; i < s_count; i++) {
-            sprintf(p, "%s", "●");
-            p += strlen(p);
-        }
-        for (int i = 0; i < number_digit - s_count; i++) {
-            sprintf(p, "%s", "○");
-            p += strlen(p);
-        }
-        sprintf(p, BALL_COL " B ");
-        p += strlen(p);
-        for (int i = 0; i < b_count; i++) {
-            sprintf(p, "%s", "●");
-            p += strlen(p);
-        }
-        for (int i = 0; i < number_digit - b_count; i++) {
-            sprintf(p, "%s", "○");
-            p += strlen(p);
-        }
-        sprintf(p, RESET);
     }
+    for (int i = 0; i < number_digit - s_count; i++) {
+        sprintf(p, "%s", "○");
+        p += strlen(p);
+    }
+    // 볼
+    sprintf(p, BALL_COL " B ");
+    p += strlen(p);
+    for (int i = 0; i < b_count; i++) {
+        sprintf(p, "%s", "●");
+        p += strlen(p);
+    }
+    for (int i = 0; i < number_digit - b_count; i++) {
+        sprintf(p, "%s", "○");
+        p += strlen(p);
+    }
+    // 아웃
+    sprintf(p, OUT_COL " O ");
+    p += strlen(p);
+    for (int i = 0; i < number_digit - (s_count + b_count); i++) {
+        sprintf(p, "%s", "●");
+        p += strlen(p);
+    }
+    for (int i = 0; i < s_count + b_count; i++) {
+        sprintf(p, "%s", "○");
+        p += strlen(p);
+    }
+    sprintf(p, RESET);
+
 }

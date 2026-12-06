@@ -14,6 +14,9 @@ void sound_menu(void);
 #ifndef TITLE_COL
     #define TITLE_COL "\x1b[38;2;250;250;180m"
 #endif
+#ifndef BALL_LINE_COL
+    #define BALL_LINE_COL "\x1b[38;2;230;10;10m"
+#endif
 #ifndef RESET
     #define RESET "\033[0m"
 #endif
@@ -33,15 +36,16 @@ void menu() {
         printf(
             "----------------------------------------\n"
             "\n"
-            "             [" TITLE_COL "숫자야구 게임" RESET "]\n"
+            "            [" TITLE_COL "숫자야구 게임" RESET "]\n"
             "\n"
-            "    0. 종료\n"
-            "    1. 싱글 플레이\n"
-            "    2. 컴퓨터 대전\n"
-            "    3. 턴 제한 모드\n"
-            "    4. 미스터리 모드\n"
-            "    5. 전적 조회\n"
-            "    6. 옵션\n"
+            "    _--‾‾‾--_         0. 종료\n"
+            "  /" BALL_LINE_COL "\\\\" RESET "       " BALL_LINE_COL "//" RESET "\\       1. 싱글 플레이\n"
+            " /  " BALL_LINE_COL "\\\\" RESET "     " BALL_LINE_COL "//" RESET "  \\      2. 컴퓨터 대전\n"
+            "|    " BALL_LINE_COL "||" RESET "   " BALL_LINE_COL "||" RESET "    |     3. 턴 제한 모드\n"
+            "|    " BALL_LINE_COL "||" RESET "   " BALL_LINE_COL "||" RESET "    |     4. 미스터리 모드\n"
+            " \\  " BALL_LINE_COL "//" RESET "     " BALL_LINE_COL "\\\\" RESET "  /      5. 전적 조회\n"
+            "  \\" BALL_LINE_COL "//" RESET "       " BALL_LINE_COL"\\\\" RESET "/       6. 옵션\n"
+            "    ‾--___--‾\n"
             "\n"
             "----------------------------------------\n"
         );

@@ -11,13 +11,13 @@
     #define MYSTERY_TITLE_COL "\x1b[38;2;150;25;150m"
 #endif
 #ifndef OUT_COL
-    #define OUT_COL "\x1b[38;2;250;70;70m"
+    #define OUT_COL "\x1b[38;2;250;0;0m"
 #endif
 #ifndef BALL_COL
-    #define BALL_COL "\x1b[38;2;100;250;50m"
+    #define BALL_COL "\x1b[38;2;0;250;0m"
 #endif
 #ifndef STRIKE_COL
-    #define STRIKE_COL "\x1b[38;2;250;250;50m"
+    #define STRIKE_COL "\x1b[38;2;250;250;0m"
 #endif
 #ifndef ON_COL
     #define ON_COL "\x1b[38;2;50;250;50m"
@@ -140,10 +140,10 @@ void mystery_mode(void) {
             printf("[제한 없음]\n");
         }
         else if (rule == 1) {
-            printf("[볼 봉인]\n");
+            printf("[스트라이크만 표시]\n");
         }
         else if (rule == 2) {
-            printf("[스트라이크 봉인]\n");
+            printf("[볼만 표시]\n");
         }
         else if (rule == 3) {
             // 새 턴일 때만 재설정
@@ -324,7 +324,7 @@ void mystery_mode(void) {
         sprintf(turn_log[turn], "[%d턴] %d ", turn, guess);
         char* p = turn_log[turn] + strlen(turn_log[turn]);
         
-        // 볼 봉인
+        // 스트라이크만 표시
         if (rule == 1) {
             // 스트라이크
             sprintf(p, STRIKE_COL "S ");
@@ -338,9 +338,12 @@ void mystery_mode(void) {
                 p += strlen(p);
             }
             // 볼
-            sprintf(p, BALL_COL " B  ? " RESET);
+            sprintf(p, BALL_COL " B  ? ");
+            p += strlen(p);
+            // 아웃
+            sprintf(p, OUT_COL " O  ? " RESET);
         }
-        // 스트라이크 봉인
+        // 볼만 표시
         else if (rule == 2) {
             // 스트라이크
             sprintf(p, STRIKE_COL "S  ? ");
@@ -356,10 +359,12 @@ void mystery_mode(void) {
                 sprintf(p, "%s", "○");
                 p += strlen(p);
             }
-            sprintf(p, RESET);
+            // 아웃
+            sprintf(p, OUT_COL " O  ? " RESET);
         }
         // 스트라이크, 볼 합
         else if (rule == 8) {
+            // 스트라이크, 볼
             sprintf(p, STRIKE_COL "S" RESET " + " BALL_COL "B " RESET);
             p += strlen(p);
             for (int i = 0; i < strike + ball; i++) {
@@ -370,13 +375,21 @@ void mystery_mode(void) {
                 sprintf(p, "%s", "○");
                 p += strlen(p);
             }
+            // 아웃
+            sprintf(p, OUT_COL " O ");
+            p += strlen(p);
+            for (int i = 0; i < number_digit - (strike + ball); i++) {
+                sprintf(p, "%s", "●");
+                p += strlen(p);
+            }
+            for (int i = 0; i < strike + ball; i++) {
+                sprintf(p, "%s", "○");
+                p += strlen(p);
+            }
+            sprintf(p, RESET);
         }
-        // 아웃
-        else if (strike == 0 && ball == 0) {
-            sprintf(p, OUT_COL "OUT" RESET);
-        }
-        // 스트라이크, 볼
         else {
+            // 스트라이크
             sprintf(p, STRIKE_COL "S ");
             p += strlen(p);
             for (int i = 0; i < strike; i++) {
@@ -387,6 +400,7 @@ void mystery_mode(void) {
                 sprintf(p, "%s", "○");
                 p += strlen(p);
             }
+            // 볼
             sprintf(p, BALL_COL " B ");
             p += strlen(p);
             for (int i = 0; i < ball; i++) {
@@ -394,6 +408,17 @@ void mystery_mode(void) {
                 p += strlen(p);
             }
             for (int i = 0; i < number_digit - ball; i++) {
+                sprintf(p, "%s", "○");
+                p += strlen(p);
+            }
+            // 아웃
+            sprintf(p, OUT_COL " O ");
+            p += strlen(p);
+            for (int i = 0; i < number_digit - (strike + ball); i++) {
+                sprintf(p, "%s", "●");
+                p += strlen(p);
+            }
+            for (int i = 0; i < strike + ball; i++) {
                 sprintf(p, "%s", "○");
                 p += strlen(p);
             }
@@ -438,8 +463,8 @@ void mystery_info(void) {
         "   [제한 규칙 종류]\n"
         "\n"
         "   0. 제한 없음: 일반 숫자야구와 동일합니다.\n"
-        "   1. 볼 봉인: 볼의 개수가 공개되지 않습니다.\n"
-        "   2. 스트라이크 봉인: 스트라이크의 개수가 공개되지 않습니다.\n"
+        "   1. 스트라이크만 표시: 스트라이크 개수만 표시됩니다.\n"
+        "   2. 볼만 표시: 볼 개수만 표시됩니다.\n"
         "   3. 숫자 금지: 지정된 숫자를 사용할 수 없습니다.\n"
         "   4. 위치 고정: 지정된 위치에 지정된 숫자를 입력해야 합니다.\n"
         "   5. 합계 제한: 각 자릿수의 합이 지정된 범위에 있어야 합니다.\n"
@@ -498,8 +523,8 @@ void mystery_rule_setting(void) {
             "\n");
 
         
-        printf("    1. 볼 봉인 [%s" RESET "]\n", rule_enabled[1] ? ON_COL "ON" : OFF_COL "OFF");
-        printf("    2. 스트라이크 봉인 [%s" RESET "]\n", rule_enabled[2] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    1. 스트라이크만 표시 [%s" RESET "]\n", rule_enabled[1] ? ON_COL "ON" : OFF_COL "OFF");
+        printf("    2. 볼만 표시 [%s" RESET "]\n", rule_enabled[2] ? ON_COL "ON" : OFF_COL "OFF");
         printf("    3. 숫자 금지 [%s" RESET "]\n", rule_enabled[3] ? ON_COL "ON" : OFF_COL "OFF");
         printf("    4. 위치 고정 [%s" RESET "]\n", rule_enabled[4] ? ON_COL "ON" : OFF_COL "OFF");
         printf("    5. 합계 제한 [%s" RESET "]\n", rule_enabled[5] ? ON_COL "ON" : OFF_COL "OFF");
@@ -626,7 +651,7 @@ void mystery_menu(void) {
             "\n"
             "             [" MYSTERY_TITLE_COL "미스터리 모드" RESET "]\n"
             "\n"
-            "   현재 난이도 : %s [%d턴]\n"
+            "   현재 난이도: %s [%d턴]\n"
             "\n"
             "    1. 플레이\n"
             "    2. 난이도 설정\n"
