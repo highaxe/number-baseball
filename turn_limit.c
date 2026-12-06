@@ -90,9 +90,11 @@ void turn_limit_play(void) {
             if (strike == 0 && ball == 0) sound_out();
         }
 
+        // 현재 턴 출력
+        printf("\n");
+        printf("%d / %d턴\n", turn, max_turns);
         // 화면 나머지 출력
         printf(
-            "\n"
             "----------------------------------------\n"
         );
 
