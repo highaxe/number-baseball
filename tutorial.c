@@ -17,7 +17,7 @@
     #define RESET "\033[0m"
 #endif
 
-static void wait_enter(void) {
+void wait_enter(void) {
     int ch;
     while ((ch = getchar()) != '\n' && ch != EOF);
 }
