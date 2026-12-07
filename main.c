@@ -15,6 +15,7 @@
 #include "show_history.c"
 #include "mystery_mode.c"
 #include "computer_play.c"
+#include "tutorial.c"
 
 /*
 Debug mode (게임 시 정답 보이게 하기)
