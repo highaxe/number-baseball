@@ -40,7 +40,7 @@ void tutorial_mode(void) {
         " 3. 판정 기준(힌트)\n"
         "    - " STRIKE_COL "STRIKE (S)" RESET " : 숫자와 위치가 모두 일치\n"
         "    - " BALL_COL "BALL   (B)" RESET " : 숫자는 있으나 위치가 다름\n"
-        "    - " OUT_COL "OUT" RESET "        : 숫자가 존재하지 않음\n"
+        "    - " OUT_COL "OUT    (O)" RESET " : 숫자가 존재하지 않음\n"
         "\n"
         "----------------------------------------\n"
         " [Enter] 튜토리얼 종료"
